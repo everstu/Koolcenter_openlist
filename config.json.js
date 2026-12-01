@@ -5,7 +5,7 @@
     "link": "https://github.com/everstu/Koolcenter_openlist", 
     "md5": "af9c275596c6d64f39186dbf56a39dda", 
     "module": "openlist", 
-    "tags": "云同步", 
+    "tags": "USB 云同步", 
     "title": "OpenList 文件列表", 
     "version": "4.2.10"
 }
