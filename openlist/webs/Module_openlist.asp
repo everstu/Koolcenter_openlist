@@ -258,7 +258,8 @@
 	display:inline-flex;
 	align-items:center;
 	gap:7px;
-	max-width:100%;
+	width:max-content;
+	max-width:none;
 	padding:4px 12px;
 	border:1px solid var(--ol-border);
 	border-radius:999px;
@@ -266,7 +267,7 @@
 	color:var(--ol-muted);
 	font-size:13px;
 	font-weight:600;
-	overflow-wrap:anywhere;
+	white-space:nowrap;
 }
 .ol-status:before { content:""; flex:0 0 8px; height:8px; border-radius:50%; background:currentColor; }
 .ol-status.running { color:var(--ol-ok); background:var(--ol-ok-soft); border-color:rgba(34,197,94,.35); }
@@ -283,6 +284,7 @@
 .ol-wrap .ol-primary,.ol-mask .ol-primary { background:var(--ol-btn-bg); color:#fff !important; border-color:var(--ol-btn-border); }
 .ol-primary:hover { background:var(--ol-btn-hover); }
 .ol-btn:disabled { opacity:.5; cursor:wait; }
+#ol_close { margin-left:auto; }
 .ol-tabs { border-bottom:1px solid var(--ol-border); gap:20px; margin-bottom:4px; }
 .ol-tabs button { border:0; border-bottom:2px solid transparent; margin-bottom:-1px; color:var(--ol-muted); background:transparent; font:inherit; font-size:14px; font-weight:600; padding:3px 4px 11px; cursor:pointer; }
 .ol-tabs button[aria-selected="true"] { border-color:var(--ol-accent); color:var(--ol-text); }
@@ -293,6 +295,8 @@
 .ol-row input[type=text], .ol-mask textarea { padding:7px 10px; background:var(--ol-input-bg); border:1px solid var(--ol-input-border); border-radius:var(--ol-radius-sm); color:var(--ol-input-text); width:80px; font:13px/1.5 Consolas,monospace; }
 .ol-row input.ol-long { width:55%; }
 .ol-row input:focus, .ol-wrap button:focus-visible { outline:2px solid var(--ol-accent); outline-offset:2px; }
+.ol-row input[type=checkbox]:focus,
+.ol-row input[type=checkbox]:focus-visible { outline:none; box-shadow:none; }
 .ol-row input[type=checkbox] { appearance:none; -webkit-appearance:none; width:40px; height:22px; margin:0; border-radius:16px; border:1px solid var(--ol-input-border); background:var(--ol-input-bg); cursor:pointer; }
 .ol-row input[type=checkbox]:before { content:""; display:block; width:14px; height:14px; margin:3px; background:var(--ol-muted); border-radius:50%; transition:transform .16s; }
 .ol-row input:checked { background:var(--ol-switch-track); border-color:var(--ol-switch-edge); }
@@ -301,7 +305,15 @@
 .ol-row input[aria-invalid=true] { border-color:var(--ol-err); }
 .ol-mask { position:fixed; inset:0; z-index:10001; background:rgba(0,0,0,.6); display:flex; align-items:center; justify-content:center; }
 .ol-dialog { width:740px; max-width:94vw; padding:18px; border-radius:var(--ol-radius); background:var(--ol-modal-bg); box-shadow:var(--ol-shadow); }
-.ol-mask textarea { display:block; width:100%; height:54vh; margin-top:14px; resize:none; background:var(--ol-code-bg); color:var(--ol-code-text); }
+.ol-mask textarea { display:block; width:100%; height:54vh; margin-top:14px; resize:none; background:var(--ol-code-bg); color:var(--ol-code-text); caret-color:transparent; cursor:default; }
+.ol-mask textarea:focus,
+.ol-mask textarea:focus-visible { outline:none; border:0; box-shadow:none; }
+.ol-mask textarea { scrollbar-width:thin; scrollbar-color:var(--ol-accent) var(--ol-surface-alt); }
+.ol-mask textarea::-webkit-scrollbar { width:9px; height:9px; }
+.ol-mask textarea::-webkit-scrollbar-track { background:var(--ol-surface-alt); border-radius:8px; }
+.ol-mask textarea::-webkit-scrollbar-thumb { background:var(--ol-accent-strong); border:2px solid var(--ol-surface-alt); border-radius:8px; }
+.ol-mask textarea::-webkit-scrollbar-thumb:hover { background:var(--ol-accent); }
+.ol-mask textarea::-webkit-scrollbar-corner { background:var(--ol-surface-alt); }
 .ol-hidden { display:none !important; }
 @media (max-width:760px) {
 	.ol-wrap, .ol-card { padding:10px; }
@@ -368,7 +380,7 @@ function init() {
 }
 
 var OpenList = (function() {
-	var config, busy = false, logMode, logTimer, generation = 0, returnFocus;
+		var config, busy = false, logMode, logTimer, generation = 0, returnFocus, submitAction;
 	function visible(id, show) {
 		E(id).classList[show ? "remove" : "add"]("ol-hidden");
 	}
@@ -466,6 +478,7 @@ var OpenList = (function() {
 		if (flag === 3 && !confirm("重置后原密码将失效，WebDAV 客户端也需要更新密码。继续吗？")) return;
 		var values = fields();
 		values.openlist_enable = flag === 0 ? "0" : flag;
+			submitAction = flag;
 		busy = true;
 		openLog("submit");
 		function failed() {
@@ -479,15 +492,29 @@ var OpenList = (function() {
 	}
 	function finish() {
 		busy = false;
-		E("ol_close").disabled = false;
-		E("ol_close").focus();
-		E("ol_note").textContent = "请核对执行结果，关闭后刷新配置。";
+		var button = E("ol_close");
+		button.disabled = false;
+		button.textContent = "关闭";
+		if (submitAction === 1 || submitAction === 2 || submitAction === 0) {
+			E("ol_note").textContent = "执行完成，页面将在倒计时结束后刷新。";
+			countdown(5);
+		} else {
+			E("ol_note").textContent = "请核对执行结果。";
+		}
 	}
-	function readLog(token, tries) {
+	function countdown(seconds) {
+		if (!logMode || logMode !== "submit") return;
+		var button = E("ol_close");
+		button.disabled = false;
+		if (seconds <= 0) return closeLog();
+		button.textContent = "自动关闭（" + seconds + "）";
+		logTimer = setTimeout(function() { countdown(seconds - 1); }, 1000);
+	}
+		function readLog(token) {
 		if (token !== generation) return;
 		var run = logMode === "run";
 		function again(delay) {
-			logTimer = setTimeout(function() { readLog(token, tries + 1); }, delay);
+				logTimer = setTimeout(function() { readLog(token); }, delay);
 		}
 		if (run && E("openlist_stop_log").checked) return again(1500);
 		$.ajax({url:run ? "/_temp/openlist_run_log.txt" : "/_temp/openlist_log.txt",
@@ -503,13 +530,14 @@ var OpenList = (function() {
 				if (run) return again(1500);
 				if (!busy) return;
 				if (text.indexOf("XU6J03M16") >= 0) return finish();
-				if (tries < 240) return again(500);
-				area.value += "\n等待超时，请稍后再查看插件日志。";
-				finish();
+				return again(500);
 			},
 			error:function() {
 				if (token !== generation) return;
-				if (busy && tries < 10) return again(1000);
+				if (busy) {
+					E("ol_note").textContent = "日志读取暂时失败，正在重试…";
+					return again(1000);
+				}
 				E("log_content").value = "暂无日志或读取失败。";
 				if (busy) finish();
 				if (run) again(5000);
@@ -527,10 +555,11 @@ var OpenList = (function() {
 		E("openlist_stop_log").checked = false;
 		visible("ol_pause", mode === "run");
 		E("ol_close").disabled = busy;
+		E("ol_close").textContent = "关闭";
 		E("FormTitle").setAttribute("inert", "");
 		visible("ol_log", true);
 		E("log_content").focus();
-		if (!busy) readLog(generation, 0);
+		if (!busy) readLog(generation);
 	}
 	function closeLog() {
 		if (busy || !logMode) return;
@@ -538,9 +567,10 @@ var OpenList = (function() {
 		clearTimeout(logTimer);
 		visible("ol_log", false);
 		E("FormTitle").removeAttribute("inert");
-		if (logMode === "submit") refreshpage();
+		var shouldRefresh = logMode === "submit";
 		logMode = null;
 		if (returnFocus) returnFocus.focus();
+		if (shouldRefresh) refreshpage();
 	}
 	function start() {
 		document.addEventListener("keydown", function(event) {
