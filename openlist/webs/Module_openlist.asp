@@ -1,959 +1,724 @@
-﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+<meta http-equiv="X-UA-Compatible" content="IE=Edge"/>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<meta http-equiv="Pragma" content="no-cache" />
-<meta http-equiv="Expires" content="-1" />
-<link rel="shortcut icon" href="/res/icon-openlist.png" />
-<link rel="icon" href="/res/icon-openlist.png" />
-<title>软件中心 - OpenList文件列表</title>
-<link rel="stylesheet" type="text/css" href="index_style.css">
-<link rel="stylesheet" type="text/css" href="form_style.css">
-<link rel="stylesheet" type="text/css" href="usp_style.css">
-<link rel="stylesheet" type="text/css" href="css/element.css">
-<link rel="stylesheet" type="text/css" href="/device-map/device-map.css">
-<link rel="stylesheet" type="text/css" href="/js/table/table.css">
-<link rel="stylesheet" type="text/css" href="/res/layer/theme/default/layer.css">
-<link rel="stylesheet" type="text/css" href="/res/softcenter.css">
+<meta HTTP-EQUIV="Pragma" CONTENT="no-cache"/>
+<meta HTTP-EQUIV="Expires" CONTENT="-1"/>
+<link rel="shortcut icon" href="images/favicon.png"/>
+<link rel="icon" href="images/favicon.png"/>
+<title>软件中心 - OpenList 文件列表</title>
+<link rel="stylesheet" type="text/css" href="index_style.css" />
+<link rel="stylesheet" type="text/css" href="form_style.css" />
+<link rel="stylesheet" type="text/css" href="usp_style.css" />
+<link rel="stylesheet" type="text/css" href="css/element.css" />
+<link rel="stylesheet" type="text/css" href="/res/softcenter.css" />
 <script type="text/javascript" src="/js/jquery.js"></script>
 <script type="text/javascript" src="/state.js"></script>
-<script type="text/javascript" src="/popup.js"></script>
-<script type="text/javascript" src="/help.js"></script>
 <script type="text/javascript" src="/general.js"></script>
-<script type="text/javascript" language="JavaScript" src="/js/table/table.js"></script>
+<script type="text/javascript" src="/popup.js"></script>
+<script type="text/javascript" src="/validator.js"></script>
 <script type="text/javascript" src="/res/softcenter.js"></script>
 <script type="text/javascript" src="/help.js"></script>
-<script type="text/javascript" src="/switcherplugin/jquery.iphone-switch.js"></script>
-<script type="text/javascript" src="/validator.js"></script>
-<style>
-a:focus {
-	outline: none;
-}
-.SimpleNote {
-	padding:5px 5px;
-}
-i {
-    color: #FC0;
-    font-style: normal;
-}
-.loadingBarBlock{
-	width:740px;
-}
-.popup_bar_bg_ks{
-	position:fixed;
-	margin: auto;
-	top: 0;
-	left: 0;
-	width:100%;
-	height:100%;
-	z-index:99;
-	/*background-color: #444F53;*/
-	filter:alpha(opacity=90);  /*IE5、IE5.5、IE6、IE7*/
-	background-repeat: repeat;
-	visibility:hidden;
-	overflow:hidden;
-	/*background: url(/images/New_ui/login_bg.png);*/
-	background:rgba(68, 79, 83, 0.85) none repeat scroll 0 0 !important;
-	background-position: 0 0;
-	background-size: cover;
-	opacity: .94;
+<style type="text/css">
+#app {
+	--ol-radius: 8px;
+	--ol-radius-sm: 5px;
+
+	--ol-panel-bg: transparent;
+	--ol-accent: #4cb5ff;
+
+	--ol-accent-soft: rgba(37, 128, 232, 0.18);
+	--ol-accent-border: rgba(76, 181, 255, 0.45);
+	--ol-link: #86d0ff;
+	--ol-btn-bg: #1b6f8a;
+	--ol-btn-border: #2992b3;
+	--ol-btn-hover: #2383a1;
+
+	--ol-surface: rgba(0, 0, 0, 0.22);
+	--ol-surface-alt: rgba(0, 0, 0, 0.28);
+	--ol-border: rgba(255, 255, 255, 0.14);
+	--ol-text: #f0f4f8;
+	--ol-muted: #c5d3da;
+	--ol-input-bg: rgba(15, 22, 26, 0.68);
+	--ol-input-border: rgba(255, 255, 255, 0.2);
+	--ol-input-text: #f8fafc;
+	--ol-code-bg: #14191d;
+	--ol-code-text: #d6e4ee;
+	--ol-ok: #77e7a9;
+	--ol-ok-soft: rgba(34, 197, 94, 0.16);
+
+	--ol-err: #ef4444;
+
+	--ol-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+	--ol-modal-bg: #263238;
+
+	--ol-hero-bg: #20333f;
+	--ol-halo: 77,189,255;
+	--ol-switch-track: #225c71;
+	--ol-switch-edge: #63b4d4;
+	--ol-switch-knob: #a8ddf6;
 }
 
-.FormTitle em {
-    color: #00ffe4;
-    font-style: normal;
-    /*font-weight:bold;*/
+/* ROG Theme (Aligned with sdn_ROG.css: neutral graphite + sharp HUD corners + #FF3535 / #0A5EDB->#DB0A2C) */
+#app[skin="ROG"] {
+	--ol-radius: 0px;
+	--ol-radius-sm: 2px;
+
+	--ol-panel-bg: rgba(18, 18, 22, 0.90);
+	--ol-accent: #ff3535;
+
+	--ol-accent-soft: rgba(255, 53, 53, 0.12);
+	--ol-accent-border: rgba(255, 53, 53, 0.48);
+	--ol-link: #ff959f;
+	--ol-btn-bg: #9e1b24;
+	--ol-btn-border: #cf2a36;
+	--ol-btn-hover: #b9202b;
+
+	--ol-surface: rgba(255, 255, 255, 0.06);
+	--ol-surface-alt: rgba(0, 0, 0, 0.36);
+	--ol-border: rgba(255, 255, 255, 0.12);
+	--ol-text: #f2f2f2;
+	--ol-muted: #c1c1c9;
+	--ol-input-bg: rgba(12, 12, 15, 0.85);
+	--ol-input-border: rgba(255, 255, 255, 0.18);
+	--ol-input-text: #ffffff;
+	--ol-code-bg: #111114;
+	--ol-code-text: #ebebeb;
+	--ol-ok: #52dfae;
+	--ol-ok-soft: rgba(0, 214, 143, 0.15);
+	--ol-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+	--ol-modal-bg: #18181c;
+
+	--ol-hero-bg: #19181e;
+	--ol-halo: 255,62,78;
+	--ol-switch-track: #592530;
+	--ol-switch-edge: #b5505d;
+	--ol-switch-knob: #ffbfc3;
 }
-.FormTable th {
-	width: 30%;
+
+/* TS 天选 Theme (Aligned with TX-AX6000 difference.css & softcenter.css: obsidian glass + #2ED9C3 mint-teal) */
+#app[skin="TS"],
+#app[skin="TX"] {
+	--ol-radius: 4px;
+	--ol-radius-sm: 3px;
+
+	--ol-panel-bg: rgba(11, 17, 20, 0.91);
+	--ol-accent: #2ed9c3;
+
+	--ol-accent-soft: rgba(46, 217, 195, 0.14);
+	--ol-accent-border: rgba(46, 217, 195, 0.45);
+	--ol-link: #62e4d5;
+	--ol-btn-bg: #158f80;
+	--ol-btn-border: #2ed9c3;
+	--ol-btn-hover: #1ba897;
+
+	--ol-surface: rgba(0, 0, 0, 0.32);
+	--ol-surface-alt: rgba(0, 0, 0, 0.44);
+	--ol-border: rgba(46, 217, 195, 0.24);
+	--ol-text: #eef6f7;
+	--ol-muted: #b0c7ca;
+	--ol-input-bg: rgba(10, 14, 18, 0.82);
+	--ol-input-border: rgba(46, 217, 195, 0.30);
+	--ol-input-text: #f5fbfb;
+	--ol-code-bg: #0c1115;
+	--ol-code-text: #e0f5f2;
+	--ol-ok: #56e4b4;
+	--ol-ok-soft: rgba(46, 217, 195, 0.16);
+	--ol-shadow: 0 2px 12px rgba(0, 0, 0, 0.30);
+	--ol-modal-bg: #131a20;
+
+	--ol-hero-bg: #0f2022;
+	--ol-halo: 48,219,198;
+	--ol-switch-track: #134e4a;
+	--ol-switch-edge: #3c9488;
+	--ol-switch-knob: #8feade;
 }
-.formfonttitle {
-	font-family: Roboto-Light, "Microsoft JhengHei";
-	font-size: 18px;
-	margin-left: 5px;
+
+/* TUF Theme (Aligned with sdn_TUF.css: tactical carbon #1C1C1D + #FF9E1B orange-gold + #00D5FF tech highlight) */
+#app[skin="TUF"] {
+	--ol-radius: 0px;
+	--ol-radius-sm: 2px;
+
+	--ol-panel-bg: rgba(22, 22, 24, 0.92);
+	--ol-accent: #ff9e1b;
+
+	--ol-accent-soft: rgba(255, 158, 27, 0.14);
+	--ol-accent-border: rgba(255, 158, 27, 0.50);
+	--ol-link: #ffbf64;
+	--ol-btn-bg: #a87616;
+	--ol-btn-border: #ff9e1b;
+	--ol-btn-hover: #be861b;
+
+	--ol-surface: rgba(84, 86, 90, 0.22);
+	--ol-surface-alt: rgba(28, 28, 29, 0.86);
+	--ol-border: rgba(255, 255, 255, 0.12);
+	--ol-text: #ebebeb;
+	--ol-muted: #c6c6cb;
+	--ol-input-bg: rgba(18, 18, 20, 0.90);
+	--ol-input-border: rgba(255, 255, 255, 0.18);
+	--ol-input-text: #ffffff;
+	--ol-code-bg: #141416;
+	--ol-code-text: #ebebeb;
+	--ol-ok: #6edfc2;
+	--ol-ok-soft: rgba(0, 213, 255, 0.14);
+	--ol-shadow: 0 2px 12px rgba(0, 0, 0, 0.36);
+	--ol-modal-bg: #1c1c1d;
+
+	--ol-hero-bg: #1a1918;
+	--ol-halo: 255,165,58;
+	--ol-switch-track: #594121;
+	--ol-switch-edge: #a88147;
+	--ol-switch-knob: #ffd08a;
 }
-.FormTitle, .FormTable, .FormTable th, .FormTable td, .FormTable thead td, .FormTable_table, .FormTable_table th, .FormTable_table td, .FormTable_table thead td {
-	font-size: 14px;
-	font-family: Roboto-Light, "Microsoft JhengHei";
+
+/* UI4 Light Theme (Aligned with sdn_WHITE.css) */
+#app.ol-ui-light {
+	--ol-panel-bg: transparent;
+	--ol-accent: #006ce1;
+
+	--ol-accent-soft: rgba(0, 108, 225, 0.10);
+	--ol-accent-border: rgba(0, 108, 225, 0.36);
+	--ol-link: #0757a6;
+	--ol-btn-bg: #006ce1;
+	--ol-btn-border: #0058b8;
+	--ol-btn-hover: #0058b8;
+
+	--ol-surface: rgba(255, 255, 255, 0.96);
+	--ol-surface-alt: #f5f7fa;
+	--ol-border: #dcdcdc;
+	--ol-text: #1e293b;
+	--ol-muted: #526273;
+	--ol-input-bg: #ffffff;
+	--ol-input-border: #cbd5e1;
+	--ol-input-text: #0f172a;
+	--ol-code-bg: #f8fafc;
+	--ol-code-text: #0f172a;
+	--ol-ok: #137344;
+	--ol-ok-soft: rgba(22, 163, 74, 0.12);
+	--ol-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+	--ol-modal-bg: #ffffff;
+
+	--ol-hero-bg: #fbfdff;
+	--ol-halo: 0,108,225;
+	--ol-switch-track: #246aa6;
+	--ol-switch-edge: #1261a5;
+	--ol-switch-knob: #fff;
+}
+
+/* Outer FormTitle & page background fallback per skin */
+#app[skin="ROG"] {
+	background-color: #0b070e;
+}
+
+#app[skin="TUF"] {
+	background-color: #0e0e10;
+}
+
+#app[skin="TS"],
+#app[skin="TX"] {
+	background-color: #060c10;
+}
+
+#app[skin="ROG"] #FormTitle > tbody > tr > td,
+#app[skin="ROG"] #FormTitle > tr > td {
+	background: var(--ol-panel-bg) !important;
+	border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#app[skin="TUF"] #FormTitle > tbody > tr > td,
+#app[skin="TUF"] #FormTitle > tr > td {
+	background: var(--ol-panel-bg) !important;
+	border: 1px solid rgba(255, 158, 27, 0.22);
+}
+
+#app[skin="TS"] #FormTitle > tbody > tr > td,
+#app[skin="TS"] #FormTitle > tr > td,
+#app[skin="TX"] #FormTitle > tbody > tr > td,
+#app[skin="TX"] #FormTitle > tr > td {
+	background: var(--ol-panel-bg) !important;
+	border: 1px solid rgba(46, 217, 195, 0.24);
+}
+.ol-wrap, .ol-mask { font:13px/1.55 "Segoe UI","Microsoft YaHei",sans-serif; color:var(--ol-text); text-align:left; }
+.ol-wrap { padding:14px 16px; }
+.ol-wrap *, .ol-mask * { box-sizing:border-box; }
+.ol-wrap a { color:var(--ol-link) !important; text-decoration:none; }
+.ol-wrap a:hover { text-decoration:underline; }
+.ol-flex, .ol-bar, .ol-row, .ol-foot { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.ol-bar, .ol-foot { justify-content:space-between; }
+.ol-title { font-size:20px; font-weight:700; margin-bottom:3px; }
+.ol-meta, .ol-help { color:var(--ol-muted); font-size:12px; }
+.ol-description { margin-top:5px; color:var(--ol-muted); font-size:13px; }
+.ol-meta > * + * { border-left:1px solid var(--ol-border); padding-left:10px; }
+.ol-card { margin-top:13px; padding:14px 17px; border:1px solid var(--ol-border); border-radius:var(--ol-radius); background:var(--ol-surface); box-shadow:var(--ol-shadow); }
+.ol-hero { background:radial-gradient(ellipse at 20% 0,rgba(var(--ol-halo),.16),transparent 70%),var(--ol-hero-bg); border-color:var(--ol-accent-border); }
+#app[skin="ROG"] .ol-hero, #app[skin="TUF"] .ol-hero { border-left:3px solid var(--ol-accent); }
+#app.ol-ui-light #FormTitle > tbody > tr > td { background:#f5f7fa !important; }
+.ol-status {
+	display:inline-flex;
+	align-items:center;
+	gap:7px;
+	max-width:100%;
+	padding:4px 12px;
+	border:1px solid var(--ol-border);
+	border-radius:999px;
+	background:var(--ol-surface-alt);
+	color:var(--ol-muted);
+	font-size:13px;
+	font-weight:600;
+	overflow-wrap:anywhere;
+}
+.ol-status:before { content:""; flex:0 0 8px; height:8px; border-radius:50%; background:currentColor; }
+.ol-status.running { color:var(--ol-ok); background:var(--ol-ok-soft); border-color:rgba(34,197,94,.35); }
+.ol-status.failed { color:#ffaaaa; background:rgba(239,68,68,.13); border-color:rgba(239,68,68,.4); }
+#app.ol-ui-light .ol-status.failed { color:#a61b1b; }
+.ol-notice { background:var(--ol-accent-soft); border-color:var(--ol-accent-border); color:var(--ol-muted); }
+.ol-notice strong { color:var(--ol-text); }
+.ol-notice b { color:var(--ol-link); }
+.ol-notice ul { list-style:disc outside; margin:7px 0 0; padding:0 0 0 21px; }
+.ol-notice li { line-height:1.8; margin:2px 0; }
+.ol-foot { border-top:1px solid var(--ol-border); margin-top:13px; padding-top:12px; }
+.ol-wrap .ol-btn, .ol-mask .ol-btn { display:inline-flex; align-items:center; justify-content:center; font-family:inherit; font-size:13px; font-weight:600; line-height:18px; padding:7px 13px; background:var(--ol-surface-alt); color:var(--ol-text) !important; border:1px solid var(--ol-border); border-radius:var(--ol-radius-sm); cursor:pointer; text-decoration:none; }
+.ol-btn:hover { border-color:var(--ol-accent); background:var(--ol-accent-soft); }
+.ol-wrap .ol-primary,.ol-mask .ol-primary { background:var(--ol-btn-bg); color:#fff !important; border-color:var(--ol-btn-border); }
+.ol-primary:hover { background:var(--ol-btn-hover); }
+.ol-btn:disabled { opacity:.5; cursor:wait; }
+.ol-tabs { border-bottom:1px solid var(--ol-border); gap:20px; margin-bottom:4px; }
+.ol-tabs button { border:0; border-bottom:2px solid transparent; margin-bottom:-1px; color:var(--ol-muted); background:transparent; font:inherit; font-size:14px; font-weight:600; padding:3px 4px 11px; cursor:pointer; }
+.ol-tabs button[aria-selected="true"] { border-color:var(--ol-accent); color:var(--ol-text); }
+.ol-row { padding:10px 0; }
+.ol-row + .ol-row { border-top:1px solid var(--ol-border); }
+.ol-label { flex:1; min-width:155px; font-weight:600; }
+.ol-label .ol-help { display:block; margin-top:2px; font-weight:400; }
+.ol-row input[type=text], .ol-mask textarea { padding:7px 10px; background:var(--ol-input-bg); border:1px solid var(--ol-input-border); border-radius:var(--ol-radius-sm); color:var(--ol-input-text); width:80px; font:13px/1.5 Consolas,monospace; }
+.ol-row input.ol-long { width:55%; }
+.ol-row input:focus, .ol-wrap button:focus-visible { outline:2px solid var(--ol-accent); outline-offset:2px; }
+.ol-row input[type=checkbox] { appearance:none; -webkit-appearance:none; width:40px; height:22px; margin:0; border-radius:16px; border:1px solid var(--ol-input-border); background:var(--ol-input-bg); cursor:pointer; }
+.ol-row input[type=checkbox]:before { content:""; display:block; width:14px; height:14px; margin:3px; background:var(--ol-muted); border-radius:50%; transition:transform .16s; }
+.ol-row input:checked { background:var(--ol-switch-track); border-color:var(--ol-switch-edge); }
+.ol-row input:checked:before { transform:translateX(18px); background:var(--ol-switch-knob); }
+.ol-error { color:var(--ol-err); font-weight:bold; }
+.ol-row input[aria-invalid=true] { border-color:var(--ol-err); }
+.ol-mask { position:fixed; inset:0; z-index:10001; background:rgba(0,0,0,.6); display:flex; align-items:center; justify-content:center; }
+.ol-dialog { width:740px; max-width:94vw; padding:18px; border-radius:var(--ol-radius); background:var(--ol-modal-bg); box-shadow:var(--ol-shadow); }
+.ol-mask textarea { display:block; width:100%; height:54vh; margin-top:14px; resize:none; background:var(--ol-code-bg); color:var(--ol-code-text); }
+.ol-hidden { display:none !important; }
+@media (max-width:760px) {
+	.ol-wrap, .ol-card { padding:10px; }
+	.ol-row input.ol-long { width:100%; }
 }
 </style>
 <script type="text/javascript">
-var dbus = {};
-var refresh_flag
-var db_openlist = {}
-var count_down;
-var _responseLen;
-var STATUS_FLAG;
-var noChange = 0;
-var params_check = ['openlist_https', 'openlist_publicswitch', 'openlist_disablecheck', 'openlist_watchdog', 'openlist_force_https', 'openlist_open_http_port', 'openlist_open_https_port'];
-var params_input = ['openlist_cert_file', 'openlist_key_file', 'openlist_port', 'openlist_cdn', 'openlist_token_expires_in', 'openlist_site_url', 'openlist_watchdog_time', 'openlist_max_connections','openlist_https_port','openlist_delayed_start'];
-
-String.prototype.myReplace = function(f, e){
-	var reg = new RegExp(f, "g");
-	return this.replace(reg, e);
-}
-
-function init() {
-	show_menu(menu_hook);
-	set_skin();
-	register_event();
-	get_dbus_data();
-	check_status();
-}
-function set_skin(){
-	var SKN = '<% nvram_get("sc_skin"); %>';
-	if(SKN){
-		$("#app").attr("skin", '<% nvram_get("sc_skin"); %>');
-	}
-}
-
-function get_dbus_data(){
-	$.ajax({
-		type: "GET",
-		url: "/_api/openlist_",
-		dataType: "json",
-		async: false,
-		success: function(data) {
-			dbus = data.result[0];
-			conf2obj();
-			show_hide_element();
-			pannel_access();
+function set_skin() {
+	var app = document.getElementById("app");
+	if (!app) return;
+	var skin = (app.getAttribute("skin") || "").toUpperCase();
+	if (skin === "TX") skin = "TS";
+	if (skin !== "ROG" && skin !== "TS" && skin !== "TUF" && skin !== "ASUSWRT") {
+		try {
+			if (typeof rog_support !== "undefined" && rog_support) skin = "ROG";
+			else if (typeof isSupport === "function" && isSupport("TUF_UI")) skin = "TUF";
+			else if (typeof isSupport === "function" && isSupport("TS_UI")) skin = "TS";
+			else skin = "ASUSWRT";
+		} catch (e) {
+			skin = "ASUSWRT";
 		}
-	});
+	}
+	app.setAttribute("skin", skin);
+}
+function parseRgb(str) {
+	if (!str) return null;
+	var m = str.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/i);
+	if (!m) return null;
+	var a = (typeof m[4] === "undefined") ? 1 : parseFloat(m[4]);
+	if (a === 0) return null;
+	return [parseInt(m[1], 10), parseInt(m[2], 10), parseInt(m[3], 10)];
 }
 
-function pannel_access(){
-    let protocol,hostname,webUiHref,port;
-	if(dbus["openlist_enable"] == "1"){
-		protocol = "http:";
-	    hostname = document.domain;
-		if (hostname.indexOf('.kooldns.cn') != -1 || hostname.indexOf('.gd.ddnsto.com') != -1 || hostname.indexOf('.x.ddnsto.com') != -1 || hostname.indexOf('.ddnsto.com') != -1 || hostname.indexOf('.tocmcc.cn') != -1) {
-			protocol = window.location.protocol;//如果是走的ddnsto则不管是否开启公网开关。
-			if(hostname.indexOf('.kooldns.cn') != -1){
-				hostname = hostname.replace('.kooldns.cn','-olist.kooldns.cn');
-			}else if(hostname.indexOf('.gd.ddnsto.com') != -1){
-				hostname = hostname.replace('.gd.ddnsto.com','-olist.gd.ddnsto.com');
-			}else if(hostname.indexOf('.x.ddnsto.com') != -1){
-				hostname = hostname.replace('.x.ddnsto.com','-olist.x.ddnsto.com');
-			}else if(hostname.indexOf('.ddnsto.com') != -1){
-				hostname = hostname.replace('.ddnsto.com','-olist.ddnsto.com');
-			}else{
-				hostname = hostname.replace('.tocmcc.cn','-olist.tocmcc.cn');
+function applyThemeContrast() {
+	try {
+		var app = document.getElementById("app");
+		if (!app) return;
+		if (window.parent && window.parent.webWrapper) {
+			app.classList.add("ol-ui-light");
+			return;
+		}
+		var target = document.querySelector("#FormTitle td") || document.body;
+		var bg = window.getComputedStyle(target).backgroundColor;
+		var rgb = parseRgb(bg) || parseRgb(window.getComputedStyle(document.body).backgroundColor);
+		if (rgb) {
+			var lum = 0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2];
+			if (lum > 155) {
+				app.classList.add("ol-ui-light");
+			} else {
+				app.classList.remove("ol-ui-light");
 			}
-
-			webUiHref = protocol + "//" + hostname;
-		}else{
-			port = dbus["openlist_port"];
-			webUiHref = protocol + "//" + window.location.hostname;
-            if(port){
-                webUiHref += ":" + port;
-            }
 		}
-
-		if(! dbus["openlist_url_error"] && dbus["openlist_publicswitch"] == 1 && dbus["openlist_site_url"]){
-		    //暂时不判断是否未内网ip访问面板
-			//理论上内网IP访问面板需要用内网IP访问
-			//用外网域名会导致无法访问。
-// 			if(! isInnerIPFn()){
-				webUiHref = dbus["openlist_site_url"];
-// 			}
-		}
-
-
-		E("fileb").href = webUiHref;
-		E("fileb").innerHTML = "访问 OpenList 面板";
-	}
+	} catch (e) {}
 }
-
-/*判断是否是内网IP*/
-function isInnerIPFn(){
-   // 获取当前页面url
-    var curPageUrl = window.location.href;
-    console.log('curPageUrl-0  '+curPageUrl);
-
-    var reg1 = /(http|ftp|https|www):\/\//g;//去掉前缀
-    curPageUrl =curPageUrl.replace(reg1,'');
-    // console.log('curPageUrl-1  '+curPageUrl);
-
-    var reg2 = /\:+/g;//替换冒号为一点
-    curPageUrl =curPageUrl.replace(reg2,'.');
-    // console.log('curPageUrl-2  '+curPageUrl);
-
-    curPageUrl = curPageUrl.split('.');//通过一点来划分数组
-    console.log(curPageUrl);
-
-
-    var ipAddress = curPageUrl[0]+'.'+curPageUrl[1]+'.'+curPageUrl[2]+'.'+curPageUrl[3];
-
-    var isInnerIp = false;//默认给定IP不是内网IP
-    var ipNum = getIpNum(ipAddress);
-    /**
-     * 私有IP：A类  10.0.0.0    -10.255.255.255
-     *       B类  172.16.0.0  -172.31.255.255
-     *       C类  192.168.0.0 -192.168.255.255
-     *       D类   127.0.0.0   -127.255.255.255(环回地址)
-     **/
-    var aBegin = getIpNum("10.0.0.0");
-    var aEnd = getIpNum("10.255.255.255");
-    var bBegin = getIpNum("172.16.0.0");
-    var bEnd = getIpNum("172.31.255.255");
-    var cBegin = getIpNum("192.168.0.0");
-    var cEnd = getIpNum("192.168.255.255");
-    var dBegin = getIpNum("127.0.0.0");
-    var dEnd = getIpNum("127.255.255.255");
-    isInnerIp = isInner(ipNum,aBegin,aEnd) || isInner(ipNum,bBegin,bEnd) || isInner(ipNum,cBegin,cEnd) || isInner(ipNum,dBegin,dEnd);
-//     console.log('是否是内网:'+isInnerIp);
-    return isInnerIp;
-}
-
-function getIpNum(ipAddress) {
-    var ip = ipAddress.split(".");
-    var a = parseInt(ip[0]);
-    var b = parseInt(ip[1]);
-    var c = parseInt(ip[2]);
-    var d = parseInt(ip[3]);
-    var ipNum = a * 256 * 256 * 256 + b * 256 * 256 + c * 256 + d;
-    return ipNum;
-}
-
-function isInner(userIp,begin,end){
-    return (userIp>=begin) && (userIp<=end);
-}
-
-function conf2obj(){
-	for (var i = 0; i < params_check.length; i++) {
-		if(dbus[params_check[i]]){
-			E(params_check[i]).checked = dbus[params_check[i]] != "0";
-		}
-	}
-	for (var i = 0; i < params_input.length; i++) {
-		if (dbus[params_input[i]]) {
-			$("#" + params_input[i]).val(dbus[params_input[i]]);
-		}
-	}
-	if (dbus["openlist_version"]){
-		E("openlist_version").innerHTML = " - " + dbus["openlist_version"];
-	}
-
-	if (dbus["openlist_binver"]){
-		E("openlist_binver").innerHTML = "程序版本：<em>" + dbus["openlist_binver"] + "</em>";
-	}else{
-		E("openlist_binver").innerHTML = "程序版本：<em>null</em>";
-	}
-
-	if (dbus["openlist_webver"]){
-		E("openlist_webver").innerHTML = "面板版本：<em>" + dbus["openlist_webver"] + "</em>";
-	}else{
-		E("openlist_webver").innerHTML = "面板版本：<em>null</em>";
-	}
-}
-
-function show_hide_element(){
-	if(dbus["openlist_enable"] == "1"){
-		E("openlist_status_tr").style.display = "";
-		E("openlist_version_tr").style.display = "";
-		E("openlist_info_tr").style.display = "";
-		E("openlist_pannel_tr").style.display = "";
-		E("openlist_apply_btn_1").style.display = "none";
-		E("openlist_apply_btn_2").style.display = "";
-		E("openlist_apply_btn_3").style.display = "";
-	}else{
-		E("openlist_status_tr").style.display = "";
-		E("openlist_version_tr").style.display = "none";
-		E("openlist_info_tr").style.display = "none";
-		E("openlist_pannel_tr").style.display = "none";
-		E("openlist_apply_btn_1").style.display = "";
-		E("openlist_apply_btn_2").style.display = "none";
-		E("openlist_apply_btn_3").style.display = "none";
-	}
-
-	// URL ERROR
-	if(dbus["openlist_url_error"] == "1"){
-		$("#openlist_site_url").css({
-			"border": "1px solid #fc0410",
-			"color": "#fc0410"
-		});
-		E("warn_url").innerHTML = "【值错误】";
-	}
-
-	// CDN ERROR
-	if(dbus["openlist_cdn_error"] == "1"){
-		$("#openlist_cdn").css({
-			"border": "1px solid #fc0410",
-			"color": "#fc0410"
-		});
-		E("warn_cdn").innerHTML = "【值错误】";
-	}
-
-	// CERT/KEY ERROR
-	if(dbus["openlist_cert_error"] == "1"){
-		$("#openlist_cert_file").css({
-			"border": "1px solid #fc0410",
-			"color": "#fc0410"
-		});
-	}
-	if(dbus["openlist_key_error"] == "1"){
-		$("#openlist_key_file").css({
-			"border": "1px solid #fc0410",
-			"color": "#fc0410"
-		});
-	}
-
-	if(dbus["openlist_cert_error"] == "1" && dbus["openlist_key_error"] == "1"){
-		E("warn_cert").innerHTML = "【下方证书公钥Cert文件 + 证书私钥Key文件配置错误，无法启用https！详见插件日志】";
-	}else if (dbus["openlist_cert_error"] == "1" && dbus["openlist_key_error"] != "1"){
-		E("warn_cert").innerHTML = "【下方证书公钥Cert文件配置错误，无法启用https！详见插件日志】";
-	}else if (dbus["openlist_cert_error"] != "1" && dbus["openlist_key_error"] == "1"){
-		E("warn_cert").innerHTML = "【下方证书私钥Key文件配置错误，无法启用https！详见插件日志】";
-	}
-
-	// SHOW HIDE
-	if(E("openlist_publicswitch").checked == false){
-		E("al_https").style.display = "none";
-		E("al_cert").style.display = "none";
-		E("al_key").style.display = "none";
-		E("al_url").style.display = "none";
-		E("al_cdn").style.display = "none";
-        E("al_https_port").style.display = "none";
-        E("al_force_https").style.display = "none";
-        E("al_open_http_port").style.display = "none";
-        E("al_open_https_port").style.display = "none";
-	}else{
-		E("al_url").style.display = "";
-		E("al_https").style.display = "";
-		E("al_cdn").style.display = "";
-        E("al_open_http_port").style.display = "";
-		if(E("openlist_https").checked == false){
-			E("al_cert").style.display = "none";
-			E("al_key").style.display = "none";
-			E("al_https_port").style.display = "none";
-// 			E("al_disable_http").style.display = "none";
-			E("al_force_https").style.display = "none";
-            E("al_open_https_port").style.display = "none";
-		}else{
-			E("al_cert").style.display = "";
-			E("al_key").style.display = "";
-			E("al_https_port").style.display = "";
-// 			E("al_disable_http").style.display = "";
-			E("al_force_https").style.display = "";
-            E("al_open_https_port").style.display = "";
-			/* if(E("openlist_disable_http").checked == false){
-			    E("al_force_https").style.display = "";
-			}else{
-			    E("al_force_https").style.display = "none";
-			} */
-		}
-	}
-}
-
 function menu_hook(title, tab) {
-	tabtitle[tabtitle.length - 1] = new Array("", "OpenList文件列表");
-	tablink[tablink.length - 1] = new Array("", "Module_openlist.asp");
+	tabtitle[tabtitle.length - 1] = ["", "OpenList文件列表"];
+	tablink[tablink.length - 1] = ["", "Module_openlist.asp"];
+}
+function init() {
+	set_skin();
+	show_menu(menu_hook);
+	setTimeout(applyThemeContrast, 60);
+	OpenList.init();
 }
 
-function register_event(){
-	$(".popup_bar_bg_ks").click(
-		function() {
-			count_down = -1;
-		});
-	$(window).resize(function(){
-		var page_h = window.innerHeight || document.documentElement.clientHeight || document.body.clientHeight;
-		var page_w = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
-		if($('.popup_bar_bg_ks').css("visibility") == "visible"){
-			document.scrollingElement.scrollTop = 0;
-			var log_h = E("loadingBarBlock").clientHeight;
-			var log_w = E("loadingBarBlock").clientWidth;
-			var log_h_offset = (page_h - log_h) / 2;
-			var log_w_offset = (page_w - log_w) / 2 + 90;
-			$('#loadingBarBlock').offset({top: log_h_offset, left: log_w_offset});
-		}
-	});
-}
-
-function check_status(){
-	var id = parseInt(Math.random() * 100000000);
-	var postData = {"id": id, "method": "openlist_config.sh", "params":['status'], "fields": ""};
-	$.ajax({
-		type: "POST",
-		url: "/_api/",
-		async: true,
-		data: JSON.stringify(postData),
-		success: function (response) {
-			E("openlist_status").innerHTML = response.result;
-			setTimeout("check_status();", 10000);
-		},
-		error: function(){
-			E("openlist_status").innerHTML = "获取运行状态失败";
-			setTimeout("check_status();", 5000);
-		}
-	});
-}
-
-function save(flag){
-	var db_openlist = {};
-	if(flag){
-		console.log(flag)
-		db_openlist["openlist_enable"] = flag;
-	}else{
-		db_openlist["openlist_enable"] = "0";
+var OpenList = (function() {
+	var config, busy = false, logMode, logTimer, generation = 0, returnFocus;
+	function visible(id, show) {
+		E(id).classList[show ? "remove" : "add"]("ol-hidden");
 	}
-	for (var i = 0; i < params_check.length; i++) {
-			db_openlist[params_check[i]] = E(params_check[i]).checked ? '1' : '0';
+	function tab(network) {
+		visible("ol_basic", !network);
+		visible("ol_network", network);
+		E("ol_basic_tab").setAttribute("aria-selected", String(!network));
+		E("ol_network_tab").setAttribute("aria-selected", String(network));
 	}
-	for (var i = 0; i < params_input.length; i++) {
-		if (E(params_input[i])) {
-			db_openlist[params_input[i]] = E(params_input[i]).value;
-		}
+	function dependencies() {
+		var wan = E("openlist_publicswitch").checked;
+		visible("ol_public", wan);
+		visible("ol_tls", wan && E("openlist_https").checked);
 	}
-	var id = parseInt(Math.random() * 100000000);
-	var postData = {"id": id, "method": "openlist_config.sh", "params": ["web_submit"], "fields": db_openlist};
-	$.ajax({
-		type: "POST",
-		url: "/_api/",
-		data: JSON.stringify(postData),
-		dataType: "json",
-		success: function(response) {
-			if(response.result == id){
-				get_log();
+	function fields(data) {
+		var inputs = E("openlist_setting_pannel").getElementsByTagName("input");
+		var values = {};
+		for (var i = 0; i < inputs.length; i++) {
+			var el = inputs[i], check = el.type === "checkbox";
+			if (data && data[el.id] != null && data[el.id] !== "") {
+				if (check) el.checked = data[el.id] == "1";
+				else el.value = data[el.id];
 			}
+			values[el.id] = check ? (el.checked ? "1" : "0") : el.value;
 		}
-	});
-}
-
-function get_log(flag){
-	E("ok_button").style.visibility = "hidden";
-	showALLoadingBar();
-	$.ajax({
-		url: '/_temp/openlist_log.txt',
-		type: 'GET',
-		cache:false,
-		dataType: 'text',
-		success: function(response) {
-			var retArea = E("log_content");
-			if (response.search("XU6J03M16") != -1) {
-				retArea.value = response.myReplace("XU6J03M16", " ");
-				E("ok_button").style.visibility = "visible";
-				retArea.scrollTop = retArea.scrollHeight;
-				if(flag == 1){
-					count_down = -1;
-					refresh_flag = 0;
-				}else{
-					count_down = 6;
-					refresh_flag = 1;
+		return values;
+	}
+	function address(data) {
+		if (data.openlist_publicswitch == "1" && data.openlist_url_error != "1" && /^https?:\/\/\S+$/i.test(data.openlist_site_url))
+			return data.openlist_site_url;
+		var host = window.location.hostname;
+		var remote = host.replace(/\.(kooldns\.cn|(?:(?:gd|x)\.)?ddnsto\.com|tocmcc\.cn)$/i, "-olist.$1");
+		if (remote !== host) return window.location.protocol + "//" + remote;
+		return "http://" + host + ":" + (data.openlist_port || "5244");
+	}
+	function load() {
+		$.ajax({url:"/_api/openlist_", type:"GET", dataType:"json", cache:false, timeout:10000,
+			success:function(response) {
+				var data = response && response.result && response.result[0];
+				if (!data || typeof data !== "object") return loadError();
+				config = data;
+				fields(data);
+				dependencies();
+				var enabled = data.openlist_enable == "1";
+				E("openlist_version").textContent = "插件 " + (data.openlist_version || "—");
+				E("openlist_binver").textContent = "核心 " + (data.openlist_binver || "—");
+				E("openlist_webver").textContent = "面板 " + (data.openlist_webver || "—");
+				E("ol_scope").textContent = (data.openlist_publicswitch == "1" ? "公网访问已启用" : "仅局域网") + " · HTTP " + (data.openlist_port || "5244");
+				if (enabled) E("fileb").href = address(data);
+				visible("fileb", enabled);
+				visible("openlist_info_tr", enabled);
+				visible("openlist_apply_btn_1", !enabled);
+				visible("openlist_apply_btn_2", enabled);
+				visible("openlist_apply_btn_3", enabled);
+				var errors = {url:"site_url", cdn:"cdn", cert:"cert_file", key:"key_file"};
+				for (var key in errors) {
+					if (data["openlist_" + key + "_error"] == "1") {
+						E("openlist_" + errors[key]).setAttribute("aria-invalid","true");
+						visible("warn_" + key, true);
+						tab(true);
+					}
 				}
-				count_down_close();
-				return false;
-			}
-			setTimeout("get_log(" + flag + ");", 500);
-			retArea.value = response.myReplace("XU6J03M16", " ");
-			retArea.scrollTop = retArea.scrollHeight;
-		},
-		error: function(xhr) {
-			E("loading_block_title").innerHTML = "暂无日志信息 ...";
-			E("log_content").value = "日志文件为空，请关闭本窗口！";
-			E("ok_button").style.visibility = "visible";
-			return false;
-		}
-	});
-}
-
-function showALLoadingBar(){
-	document.scrollingElement.scrollTop = 0;
-	E("loading_block_title").innerHTML = "&nbsp;&nbsp;openlist日志信息";
-	E("LoadingBar").style.visibility = "visible";
-	var page_h = window.innerHeight || document.documentElement.clientHeight || document.body.clientHeight;
-	var page_w = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
-	var log_h = E("loadingBarBlock").clientHeight;
-	var log_w = E("loadingBarBlock").clientWidth;
-	var log_h_offset = (page_h - log_h) / 2;
-	var log_w_offset = (page_w - log_w) / 2 + 90;
-	$('#loadingBarBlock').offset({top: log_h_offset, left: log_w_offset});
-}
-function hideALLoadingBar(){
-	E("LoadingBar").style.visibility = "hidden";
-	E("ok_button").style.visibility = "hidden";
-	if (refresh_flag == "1"){
-		refreshpage();
-	}
-}
-function count_down_close() {
-	if (count_down == "0") {
-		hideALLoadingBar();
-	}
-	if (count_down < 0) {
-		E("ok_button1").value = "手动关闭"
-		return false;
-	}
-	E("ok_button1").value = "自动关闭（" + count_down + "）"
-		--count_down;
-	setTimeout("count_down_close();", 1000);
-}
-
-function close() {
-	if (confirm('确定马上关闭吗.?')) {
-		showLoading(2);
-		refreshpage(2);
-		var id = parseInt(Math.random() * 100000000);
-		var postData = { "id": id, "method": "openlist_config.sh", "params": ["stop"], "fields": "" };
-		$.ajax({
-			url: "/_api/",
-			cache: false,
-			type: "POST",
-			dataType: "json",
-			data: JSON.stringify(postData)
+				visible("openlist_setting_pannel", true);
+				checkStatus();
+			}, error:loadError
 		});
 	}
-}
-
-function get_run_log(){
-	if(STATUS_FLAG == 0) return;
-	$.ajax({
-		url: '/_temp/openlist_run_log.txt',
-		type: 'GET',
-		dataType: 'html',
-		async: true,
-		cache: false,
-		success: function(response) {
-			var retArea = E("log_content_openlist");
-			if (_responseLen == response.length) {
-				noChange++;
-			} else {
-				noChange = 0;
-			}
-			if (noChange > 10) {
-				return false;
-			} else {
-				setTimeout("get_run_log();", 1500);
-			}
-			retArea.value = response;
-
-			if(E("openlist_stop_log").checked == false){
-				retArea.scrollTop = retArea.scrollHeight;
-			}
-			_responseLen = response.length;
-		},
-		error: function(xhr) {
-			E("log_pannel_title").innerHTML = "暂无日志信息 ...";
-			E("log_content_openlist").value = "日志文件为空，请关闭本窗口！";
-			setTimeout("get_run_log();", 5000);
+	function loadError() {
+		E("openlist_status").className = "ol-status failed";
+		E("openlist_status").textContent = "配置读取失败";
+		visible("ol_retry", true);
+	}
+	function request(action, values, done, fail) {
+		var id = Math.floor(Math.random() * 100000000);
+		$.ajax({url:"/_api/", type:"POST", dataType:"json", timeout:15000,
+			data:JSON.stringify({id:id, method:"openlist_config.sh", params:[action], fields:values}),
+			success:function(response) {
+				if (!response || response.result == null) return fail();
+				done(response.result, id);
+			}, error:fail
+		});
+	}
+	function checkStatus() {
+		function update(message, error) {
+			var status = E("openlist_status");
+			status.textContent = message.replace(/^\s+|\s+$/g, "").replace(/\s+/g, " ").replace(/\s*,\s*/g, "，");
+			status.className = "ol-status" + (/运行正常/.test(message) ? " running" : error || /未运行/.test(message) ? " failed" : "");
+			setTimeout(checkStatus, error ? 5000 : 10000);
 		}
-	});
-}
-function show_log_pannel(){
-	document.scrollingElement.scrollTop = 0;
-	E("log_pannel_div").style.visibility = "visible";
-	var page_h = window.innerHeight || document.documentElement.clientHeight || document.body.clientHeight;
-	var page_w = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
-	var log_h = E("log_pannel_table").clientHeight;
-	var log_w = E("log_pannel_table").clientWidth;
-	var log_h_offset = (page_h - log_h) / 2;
-	var log_w_offset = (page_w - log_w) / 2;
-	$('#log_pannel_table').offset({top: log_h_offset, left: log_w_offset});
-	STATUS_FLAG = 1;
-	get_run_log();
-}
-function hide_log_pannel(){
-	E("log_pannel_div").style.visibility = "hidden";
-	STATUS_FLAG = 0;
-}
-function open_openlist_hint(itemNum) {
-	statusmenu = "";
-	width = "350px";
-	if (itemNum == 1) {
-		statusmenu = "&nbsp;&nbsp;&nbsp;&nbsp;1. 此处显示openlist二进制程序在路由器后台的简要运行情况，详细运行日志可以点击顶部的<b>openlist运行日志</b>查看。<br/><br/>"
-		statusmenu += "&nbsp;&nbsp;&nbsp;&nbsp;2. 当开启了实时进程守护后，可以看到openlist二进制运行时长，即守护运行时间。<br/><br/>"
-		statusmenu += "&nbsp;&nbsp;&nbsp;&nbsp;3. 当出现<b>获取运行状态失败</b>时，可能是路由器后台登陆超时或者httpd进程崩溃导致，如果是后者，请等待路由器httpd进程恢复，或者自行使用ssh命令：server restart_httpd重启httpd。<br/><br/>"
-		_caption = "运行状态";
+		request("status", "", function(result) { update(String(result), false); },
+			function() { update("获取运行状态失败", true); });
 	}
-	if (itemNum == 2) {
-		statusmenu = "&nbsp;&nbsp;&nbsp;&nbsp;1. 此处显示openlist二进制程序的版本号及其内置的openlist面板版本号。<br/><br/>"
-		statusmenu += "&nbsp;&nbsp;&nbsp;&nbsp;2. openlist二进制程序下载自openlist的github项目release页面的openlist-linux-arm64版本。<br/><br/>"
-		statusmenu += "&nbsp;&nbsp;&nbsp;&nbsp;3.目前只支持hnd机型中的armv8机型，比如cpu型号为BCM4906、BCM4908、BCM4912等armv8机型。<br/><br/>"
-		_caption = "运行状态";
+	function save(flag) {
+		if (!config || busy || logMode) return;
+		if (flag === 3 && !confirm("重置后原密码将失效，WebDAV 客户端也需要更新密码。继续吗？")) return;
+		var values = fields();
+		values.openlist_enable = flag === 0 ? "0" : flag;
+		busy = true;
+		openLog("submit");
+		function failed() {
+			E("log_content").value = "未收到有效的提交回执，请关闭窗口后核对运行状态和插件日志。";
+			finish();
+		}
+		request("web_submit", values, function(result, id) {
+			if (result == id) readLog(generation, 0);
+			else failed();
+		}, failed);
 	}
-	if (itemNum == 3) {
-		statusmenu = "！！！请注意：v3.25版本后不允许查看密码，只能重新生成！<br/><br/>"
-		statusmenu += "&nbsp;&nbsp;&nbsp;&nbsp;点击【重置密码】可以重新生成当前面板的账号和密码，请注意：如果你需要配置webdav，同样应该使用此用户名和密码。<br/><br/>"
-		statusmenu += "&nbsp;&nbsp;&nbsp;&nbsp;点击【openlist运行日志】可以实时查看openlist程序的运行情况。"
-		_caption = "信息获取";
+	function finish() {
+		busy = false;
+		E("ol_close").disabled = false;
+		E("ol_close").focus();
+		E("ol_note").textContent = "请核对执行结果，关闭后刷新配置。";
 	}
-	if (itemNum == 4) {
-		width = "780px";
-		statusmenu = "&nbsp;&nbsp;&nbsp;&nbsp;在不同的配置和网络环境下，点击【访问OpenList面板】进入的是不同地址：";
-		statusmenu += "<br/><br/>";
-		statusmenu += "1️⃣<font color='#F00'>局域网访问（http）</font><br/>";
-		statusmenu += "&nbsp;&nbsp;&nbsp;&nbsp;1. openlist插件内：关闭公网访问<br/>";
-		statusmenu += "&nbsp;&nbsp;&nbsp;&nbsp;2. 开启openlist插件<br/>";
-		statusmenu += "&nbsp;&nbsp;&nbsp;&nbsp;3. 此时点击【访问OpenList面板】就是访问局域网地址：https://192.168.50.1:5244，或：http://router.asus.com:5244";
-		statusmenu += "<br/><br/>";
-		statusmenu += "2️⃣<font color='#F00'>公网ddns访问（http）</font><br/>";
-		statusmenu += "&nbsp;&nbsp;&nbsp;&nbsp;0. 路由器已经配置了ddns，如域名 ax86.ddns.com 解析到路由器的公网ip<br/>";
-		statusmenu += "&nbsp;&nbsp;&nbsp;&nbsp;1. openlist插件内：开启公网访问<br/>";
-		statusmenu += "&nbsp;&nbsp;&nbsp;&nbsp;2. openlist插件内：关闭https<br/>";
-		statusmenu += "&nbsp;&nbsp;&nbsp;&nbsp;3. openlist插件内：网站URL可以不填写，或者填 http://ax86.ddns.com:5244<br/>";
-		statusmenu += "&nbsp;&nbsp;&nbsp;&nbsp;4. 开启openlist插件<br/>";
-		statusmenu += "&nbsp;&nbsp;&nbsp;&nbsp;5. 网站URL不填的话，此时点击【访问OpenList面板】就是访问局域网地址：http://192.168.50.1:5244<br/>";
-		statusmenu += "&nbsp;&nbsp;&nbsp;&nbsp;6. 网站URL要填的话，填：http://ax86.ddns.com:5244，此时点击【访问OpenList面板】就是通过填写的url访问";
-		statusmenu += "<br/><br/>";
-		statusmenu += "3️⃣<font color='#F00'>公网ddns访问（https）</font><br/>";
-		statusmenu += "&nbsp;&nbsp;&nbsp;&nbsp;0. 路由器已经配置了ddns，如域名 ax86.ddns.com，且配置了https证书<br/>";
-		statusmenu += "&nbsp;&nbsp;&nbsp;&nbsp;1. openlist插件内：开启公网访问<br/>";
-		statusmenu += "&nbsp;&nbsp;&nbsp;&nbsp;2. openlist插件内：开启https，证书公钥填/etc/cert.pem，证书私钥填：/etc/key.pem<br/>";
-		statusmenu += "&nbsp;&nbsp;&nbsp;&nbsp;3. openlist插件内：网站URL可以不填写，或者填https://ax86.ddns.com:5244<br/>";
-		statusmenu += "&nbsp;&nbsp;&nbsp;&nbsp;4. 开启openlist插件<br/>";
-		statusmenu += "&nbsp;&nbsp;&nbsp;&nbsp;5. 网站URL不填的话，此时点击【访问OpenList面板】就是访问局域网地址：https://192.168.50.1:5244，不过会提示证书不安全<br/>";
-		statusmenu += "&nbsp;&nbsp;&nbsp;&nbsp;6. 网站URL要填的话，填：https://ax86.ddns.com:5244，此时点击【访问OpenList面板】就是通过填写的url访问<br/>";
-		statusmenu += "&nbsp;&nbsp;&nbsp;&nbsp;7. 注意开启https后，所有http的访问方式将失效";
-		statusmenu += "<br/><br/>";
-		statusmenu += "4️⃣<font color='#F00'>ddnsto穿透访问</font><br/>";
-		statusmenu += "&nbsp;&nbsp;&nbsp;&nbsp;0. 路由器已经配置了ddnsto，如域名 ax86.ddnsto.com<br/>";
-		statusmenu += "&nbsp;&nbsp;&nbsp;&nbsp;1. openlist插件内：关闭公网访问关<br/>";
-		statusmenu += "&nbsp;&nbsp;&nbsp;&nbsp;2. ddnsto后台配置主域名：ax86-openlist，ax86要换成自己的主域名<br/>";
-		statusmenu += "&nbsp;&nbsp;&nbsp;&nbsp;3. ddnsto后台配置目标主机地址：http://192.168.60.1:5244<br/>";
-		statusmenu += "&nbsp;&nbsp;&nbsp;&nbsp;4. 开启openlist插件<br/>";
-		statusmenu += "&nbsp;&nbsp;&nbsp;&nbsp;5. 此时点击【访问OpenList面板】就是访问ddnsto地址：https://ax86-openlist.ddnsto.com<br/>";
-		statusmenu += "&nbsp;&nbsp;&nbsp;&nbsp;6. 你也可以开启公网访问后填写https://ax86-openlist.ddnsto.com到网站URL";
-		statusmenu += "</div>";
-		_caption = "说明：";
-		return overlib(statusmenu, OFFSETX, -160, OFFSETY, 10, RIGHT, STICKY, WIDTH, 'width', CAPTION, _caption, CLOSETITLE, '');
+	function readLog(token, tries) {
+		if (token !== generation) return;
+		var run = logMode === "run";
+		function again(delay) {
+			logTimer = setTimeout(function() { readLog(token, tries + 1); }, delay);
+		}
+		if (run && E("openlist_stop_log").checked) return again(1500);
+		$.ajax({url:run ? "/_temp/openlist_run_log.txt" : "/_temp/openlist_log.txt",
+			type:"GET", cache:false, dataType:"text", timeout:8000,
+			success:function(text) {
+				if (token !== generation || (run && E("openlist_stop_log").checked)) {
+					if (token === generation) again(1500);
+					return;
+				}
+				var area = E("log_content");
+				area.value = text.replace(/XU6J03M16/g,"") || "暂无日志";
+				area.scrollTop = area.scrollHeight;
+				if (run) return again(1500);
+				if (!busy) return;
+				if (text.indexOf("XU6J03M16") >= 0) return finish();
+				if (tries < 240) return again(500);
+				area.value += "\n等待超时，请稍后再查看插件日志。";
+				finish();
+			},
+			error:function() {
+				if (token !== generation) return;
+				if (busy && tries < 10) return again(1000);
+				E("log_content").value = "暂无日志或读取失败。";
+				if (busy) finish();
+				if (run) again(5000);
+			}
+		});
 	}
-	if (itemNum == 5) {
-		statusmenu = "&nbsp;&nbsp;&nbsp;&nbsp;采用perp对openlist进程进行实时进程守护，这比一些定时检查脚本更有效率，当然如果openlist程序在你的路由器上运行良好，完全可以不使用进程守护。"
-		statusmenu += "<br/><br/>&nbsp;&nbsp;&nbsp;&nbsp;由于openlist对路由器资源占用较多，所以强烈建议为路由器配置1G及以上的虚拟内存，以保证openlist的稳定运行！"
-		_caption = "实时进程守护";
+	function openLog(mode) {
+		if (logMode) return;
+		returnFocus = document.activeElement;
+		logMode = mode;
+		generation++;
+		E("loading_block_title").textContent = mode === "run" ? "运行日志" : "插件日志";
+		E("ol_note").textContent = busy ? "正在执行，请勿刷新页面…" : "";
+		E("log_content").value = "";
+		E("openlist_stop_log").checked = false;
+		visible("ol_pause", mode === "run");
+		E("ol_close").disabled = busy;
+		E("FormTitle").setAttribute("inert", "");
+		visible("ol_log", true);
+		E("log_content").focus();
+		if (!busy) readLog(generation, 0);
 	}
-	if (itemNum == 6) {
-		statusmenu = "&nbsp;&nbsp;&nbsp;&nbsp;开启公网访问后，openlist将监听在0.0.0.0地址，这样就能从WAN外部访问路由器内的openlist面板。<br/><br/>"
-		statusmenu += "&nbsp;&nbsp;&nbsp;&nbsp;关闭公网访问后，openlist将监听在局域网地址如：192.168.50.1上，这样openlist面板仅能从局域网内部访问，"
-		_caption = "开启公网访问";
+	function closeLog() {
+		if (busy || !logMode) return;
+		generation++;
+		clearTimeout(logTimer);
+		visible("ol_log", false);
+		E("FormTitle").removeAttribute("inert");
+		if (logMode === "submit") refreshpage();
+		logMode = null;
+		if (returnFocus) returnFocus.focus();
 	}
-	if (itemNum == 7) {
-		statusmenu = "&nbsp;&nbsp;&nbsp;&nbsp;openlist面板默认端口为5244，你可以自行更改为其它端口。请注意：如果你需要配置webdav，同样应该使用该端口！。<br/><br/>"
-		_caption = "面板端口";
+	function start() {
+		document.addEventListener("keydown", function(event) {
+			if (event.keyCode === 27) closeLog();
+		});
+		load();
 	}
-	if (itemNum == 8) {
-		width = "780px";
-		statusmenu = "&nbsp;&nbsp;&nbsp;&nbsp;网站URL可以不配置，但是如果你需要跟朋友分享资源的时候，比如你在局域网内通过http://192.168.50.1:5244登陆了openlist，"
-		statusmenu += "此时你想跟朋友分享资源的时候，复制某个文件连接，该连接仍然是http://192.168.50.1:5244/xxxx。<br/><br/>"
-		statusmenu += "&nbsp;&nbsp;&nbsp;&nbsp;如果你给路由器配置了ddns访问路由器：https://ax86u.ddns.com:8443，那么可以将：https://ax86u.ddns.com:5224填写进去，然后你复制的文件连接就会是：https://ax86u.ddns.com:5244/xxxx<br/><br/>"
-		_caption = "网站URL";
-		return overlib(statusmenu, OFFSETX, -160, OFFSETY, 10, RIGHT, STICKY, WIDTH, 'width', CAPTION, _caption, CLOSETITLE, '');
-	}
-	if (itemNum == 9) {
-		statusmenu = "&nbsp;&nbsp;&nbsp;&nbsp;openlist运行在路由器上，如果访问openlist面板，路由器上的openlist程序会将面板所需要的网页、javaScript文件、图标等资源等发送给访问的设备，这会消耗不少的路由器cpu资源。<br/><br/>"
-		statusmenu += "&nbsp;&nbsp;&nbsp;&nbsp;此时给openlist后台面板配置静态CDN，这些相关的静态资源如：网页、javaScript文件、图标，就会从公网的CDN服务器商获取，而不再请求路由器内的openlist程序。<br/><br/>"
-		statusmenu += "&nbsp;&nbsp;&nbsp;&nbsp;你可以前往openlist文档网站，获取openlist官方提供的一些CDN地址。<br/><br/>"
-		_caption = "CDN地址";
-	}
-	if (itemNum == 10) {
-		width = "690px";
-		statusmenu = "1️⃣只有当开启公网访问时才能启用https，且建议路由器已经配置了DDNS + https证书的情况下才启用https选项！<br/><br/>";
-		statusmenu += "2️⃣启用https后，下面的<b>证书公钥Cert文件</b>和<b>证书私钥Key文件</b>选项也必须正确填写，才能起作用！<br/><br/>";
-		statusmenu += "3️⃣https启用成功后，后台面板就无法使用http地址进行访问了！<br/><br/>";
-		statusmenu += "4️⃣如果你为路由器配置了DDNS和https证书，openlist可以使用相同的证书，即：<br/>";
-		statusmenu += "&nbsp;&nbsp;&nbsp;&nbsp;证书Cert文件路径(绝对路径)：<font color='#CC0066'>/etc/cert.pem</font><br/>";
-		statusmenu += "&nbsp;&nbsp;&nbsp;&nbsp;证书Key文件路径(绝对路径)：<font color='#CC0066'>/etc/key.pem</font><br/><br/>";
-		statusmenu += "5️⃣如果你使用ddnsto内网穿透服务，请不要开启https选项！<br/><br/>";
-		_caption = "启用https：";
-		return overlib(statusmenu, OFFSETX, -30, OFFSETY, 10, RIGHT, STICKY, WIDTH, 'width', CAPTION, _caption, CLOSETITLE, '');
-	}
-
-	if (itemNum == 11) {
-		statusmenu = "&nbsp;&nbsp;&nbsp;&nbsp;开启系统检测功能可以防止因对路由器性能理解不足而出现的各种异常情况"
-		statusmenu += "<br/><br/>&nbsp;&nbsp;&nbsp;&nbsp;如果关闭系统检测，请确保可以理解并能处理路由器出现的各种异常情况"
-		statusmenu += "<br/><br/>&nbsp;&nbsp;&nbsp;&nbsp;目前检测项目："
-		statusmenu += "<br/><br/>&nbsp;&nbsp;&nbsp;&nbsp;内存大小和虚拟内存挂载情况（物理内存低于1G，强制挂载虚拟内存）"
-		statusmenu += "<br/><br/>&nbsp;&nbsp;&nbsp;&nbsp;已开启插件检测并提示"
-		statusmenu += "<br/><br/>&nbsp;&nbsp;&nbsp;&nbsp;由于openlist对路由器资源占用较多，所以强烈建议为路由器配置1G及以上的虚拟内存，以保证openlist的稳定运行！"
-		_caption = "关闭系统检测";
-	}
-
-	if (itemNum == 12) {
-		statusmenu = "&nbsp;&nbsp;&nbsp;&nbsp;同时最多的连接数(并发)，默认为0即不限制"
-		statusmenu += "<br/><br/>&nbsp;&nbsp;&nbsp;&nbsp;对于一般的设备比如n1推荐10或者20"
-		statusmenu += "<br/><br/>&nbsp;&nbsp;&nbsp;&nbsp;使用场景（例如打开图片模式会并发不是很好的设备就会崩溃）"
-		_caption = "最大并发连接数";
-	}
-
-	if (itemNum == 13) {
-		statusmenu = "&nbsp;&nbsp;&nbsp;&nbsp;是否检查SSL证书"
-		statusmenu += "<br/><br/>&nbsp;&nbsp;&nbsp;&nbsp;开启后如使用的网站的证书出现问题（如未包含中级证书、证书过期、证书伪造等），将不能使用该服务"
-		statusmenu += "<br/><br/>&nbsp;&nbsp;&nbsp;&nbsp;关闭该选项请尽量在安全的网络环境下运行程序"
-		_caption = "是否检查SSL证书";
-	}
-
-
-	return overlib(statusmenu, OFFSETX, 10, OFFSETY, 10, RIGHT, STICKY, WIDTH, 'width', CAPTION, _caption, CLOSETITLE, '');
-
-	var tag_name = document.getElementsByTagName('a');
-	for (var i = 0; i < tag_name.length; i++)
-		tag_name[i].onmouseout = nd;
-
-	if (helpcontent == [] || helpcontent == "" || hint_array_id > helpcontent.length)
-		return overlib('<#defaultHint#>', HAUTO, VAUTO);
-	else if (hint_array_id == 0 && hint_show_id > 21 && hint_show_id < 24)
-		return overlib(helpcontent[hint_array_id][hint_show_id], FIXX, 270, FIXY, 30);
-	else {
-		if (hint_show_id > helpcontent[hint_array_id].length)
-			return overlib('<#defaultHint#>', HAUTO, VAUTO);
-		else
-			return overlib(helpcontent[hint_array_id][hint_show_id], HAUTO, VAUTO);
-	}
-}
-function mOver(obj, hint){
-	$(obj).css({
-		"color": "#00ffe4",
-		"text-decoration": "underline"
-	});
-	open_openlist_hint(hint);
-}
-function mOut(obj){
-	$(obj).css({
-		"color": "#fff",
-		"text-decoration": ""
-	});
-	E("overDiv").style.visibility = "hidden";
-}
+	return {init:start, tab:tab, dependencies:dependencies, save:save, log:openLog, close:closeLog};
+})();
 </script>
 </head>
-<body id="app" skin="ASUSWRT" onload="init();">
-	<div id="TopBanner"></div>
-	<div id="Loading" class="popup_bg"></div>
-	<div id="LoadingBar" class="popup_bar_bg_ks" style="z-index: 200;" >
-		<table cellpadding="5" cellspacing="0" id="loadingBarBlock" class="loadingBarBlock" align="center">
-			<tr>
-				<td height="100">
-					<div id="loading_block_title" style="margin:10px auto;margin-left:10px;width:85%; font-size:12pt;"></div>
-					<div id="loading_block_spilt" style="margin:10px 0 10px 5px;padding-left: 30px;" class="loading_block_spilt">
-						<li><font color="#ffcc00">请等待日志显示完毕，并出现自动关闭按钮！</font></li>
-						<li><font color="#ffcc00">在此期间请不要刷新本页面，不然可能导致问题！</font></li>
-					</div>
-					<div style="margin-left:15px;margin-right:15px;margin-top:10px;outline: 1px solid #3c3c3c;overflow:hidden">
-						<textarea cols="50" rows="25" wrap="off" readonly="readonly" id="log_content" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" style="border:1px solid #000;width:99%; font-family:'Lucida Console'; font-size:11px;background:transparent;color:#FFFFFF;outline: none;padding-left:5px;padding-right:22px;overflow-x:hidden;white-space:break-spaces;"></textarea>
-					</div>
-					<div id="ok_button" class="apply_gen" style="background:#000;visibility:hidden;">
-						<input id="ok_button1" class="button_gen" type="button" onclick="hideALLoadingBar()" value="确定">
-					</div>
-				</td>
-			</tr>
-		</table>
+<body id="app" skin='<% nvram_get("sc_skin"); %>' onload="init();">
+<div id="TopBanner"></div>
+<div id="Loading" class="popup_bg"></div>
+
+<table class="content" align="center" cellpadding="0" cellspacing="0">
+	<tr>
+		<td width="17">&nbsp;</td>
+		<td valign="top" width="202">
+			<div id="mainMenu"></div>
+			<div id="subMenu"></div>
+		</td>
+		<td valign="top">
+			<div id="tabMenu" class="submenuBlock"></div>
+			<table width="98%" border="0" align="left" cellpadding="0" cellspacing="0">
+				<tr>
+					<td align="left" valign="top">
+						<table width="760px" border="0" cellpadding="0" cellspacing="0" bordercolor="#6b8fa3" class="FormTitle" id="FormTitle">
+							<tr>
+								<td bgcolor="#4D595D" colspan="3" valign="top">
+									<div class="ol-wrap">
+										<div class="ol-bar">
+											<div>
+												<div class="ol-title">OpenList 文件列表</div>
+												<div class="ol-flex ol-meta">
+													<span id="openlist_version">插件 —</span><span id="openlist_binver">核心 —</span><span id="openlist_webver">面板 —</span>
+													<a href="https://github.com/everstu/Koolcenter_openlist/blob/master/Changelog.txt" target="_blank" rel="noopener noreferrer">更新日志 ↗</a>
+												</div>
+												<div class="ol-description">多存储挂载 / 文件管理 / 在线预览 / 文件分享 / WebDAV 访问</div>
+											</div>
+											<button type="button" class="ol-btn" onclick="reload_Soft_Center();">← 返回软件中心</button>
+										</div>
+										<div class="ol-card ol-hero" id="openlist_status_pannel">
+											<div class="ol-bar">
+												<div class="ol-status" role="status" aria-atomic="true" id="openlist_status">正在读取配置…</div>
+												<button type="button" class="ol-btn ol-hidden" id="ol_retry" onclick="refreshpage();">重新加载</button>
+												<a id="fileb" class="ol-btn ol-primary ol-hidden" target="_blank" rel="noopener noreferrer">访问 OpenList 面板 ↗</a>
+											</div>
+											<div class="ol-foot">
+												<span id="ol_scope" class="ol-help"></span>
+												<div class="ol-flex">
+													<div class="ol-flex ol-hidden" id="openlist_info_tr">
+														<button class="ol-btn" type="button" onclick="OpenList.save(3);">重置密码</button>
+														<button class="ol-btn" type="button" onclick="OpenList.log('run');">运行日志</button>
+													</div>
+													<button class="ol-btn" type="button" onclick="OpenList.log('plugin');">插件日志</button>
+												</div>
+											</div>
+										</div>
+										<div class="ol-card ol-hidden" id="openlist_setting_pannel">
+											<div class="ol-tabs ol-flex" role="tablist" aria-label="OpenList 设置">
+												<button type="button" id="ol_basic_tab" role="tab" aria-controls="ol_basic" aria-selected="true" onclick="OpenList.tab(false);">常规设置</button>
+												<button type="button" id="ol_network_tab" role="tab" aria-controls="ol_network" aria-selected="false" onclick="OpenList.tab(true);">公网与 HTTPS</button>
+											</div>
+											<div id="ol_basic" role="tabpanel" aria-labelledby="ol_basic_tab">
+												<div class="ol-row">
+													<label class="ol-label" for="openlist_port">HTTP 面板端口<span class="ol-help">WebDAV 使用相同端口。</span></label>
+													<input id="openlist_port" type="text" value="5244" maxlength="5" inputmode="numeric" oninput="this.value=this.value.replace(/\D/g,'');" />
+												</div>
+												<div class="ol-row">
+													<label class="ol-label" for="openlist_delayed_start">延迟启动（秒）<span class="ol-help">等待外接存储挂载后再启动，填 0 立即启动。</span></label>
+													<input id="openlist_delayed_start" type="text" value="0" maxlength="3" inputmode="numeric" oninput="this.value=this.value.replace(/\D/g,'');" />
+												</div>
+												<div class="ol-row">
+													<label class="ol-label" for="openlist_token_expires_in">登录有效期（小时）</label>
+													<input id="openlist_token_expires_in" type="text" value="48" maxlength="3" inputmode="numeric" oninput="this.value=this.value.replace(/\D/g,'');" />
+												</div>
+												<div class="ol-row">
+													<label class="ol-label" for="openlist_max_connections">最大并发连接数<span class="ol-help">填 0 不限制。设备资源有限时可设为 10 或 20。</span></label>
+													<input id="openlist_max_connections" type="text" value="0" maxlength="3" inputmode="numeric" oninput="this.value=this.value.replace(/\D/g,'');" />
+												</div>
+												<div class="ol-row">
+													<label class="ol-label" for="openlist_watchdog">实时进程守护<span class="ol-help">进程异常退出时自动重新启动。</span></label>
+													<input id="openlist_watchdog" type="checkbox" />
+												</div>
+												<div class="ol-row">
+													<label class="ol-label" for="openlist_disablecheck">关闭系统检测<span class="ol-help">跳过启动前的内存等检查，建议保持关闭。</span></label>
+													<input id="openlist_disablecheck" type="checkbox" />
+												</div>
+											</div>
+											<div id="ol_network" class="ol-hidden" role="tabpanel" aria-labelledby="ol_network_tab">
+												<div class="ol-row">
+													<label class="ol-label" for="openlist_publicswitch">开启公网访问<span class="ol-help">关闭时仅监听局域网地址。开启后请按需开放端口。</span></label>
+													<input id="openlist_publicswitch" type="checkbox" onchange="OpenList.dependencies();" />
+												</div>
+												<div id="ol_public" class="ol-hidden">
+													<div class="ol-row">
+														<label class="ol-label" for="openlist_open_http_port">开放 HTTP 公网端口<span class="ol-help">HTTP 为明文传输，建议优先使用 HTTPS。</span></label>
+														<input id="openlist_open_http_port" type="checkbox" />
+													</div>
+													<div class="ol-row">
+														<label class="ol-label" for="openlist_site_url">网站 URL<span class="ol-help">用于面板访问和分享链接，留空使用当前主机。</span><span class="ol-error ol-hidden" id="warn_url"> 配置错误，请查看插件日志</span></label>
+														<input id="openlist_site_url" type="text" value="" class="ol-long" placeholder="https://files.example.com" />
+													</div>
+													<div class="ol-row">
+														<label class="ol-label" for="openlist_cdn">静态资源 CDN<span class="ol-help">可选，留空从本机加载面板资源。</span><span class="ol-error ol-hidden" id="warn_cdn"> 配置错误，请查看插件日志</span></label>
+														<input id="openlist_cdn" type="text" value="" class="ol-long" placeholder="https://cdn.example.com" />
+													</div>
+													<div class="ol-row">
+														<label class="ol-label" for="openlist_https">启用 HTTPS<span class="ol-help">需要有效的证书和私钥。</span></label>
+														<input id="openlist_https" type="checkbox" onchange="OpenList.dependencies();" />
+													</div>
+													<div id="ol_tls" class="ol-hidden">
+														<div class="ol-row">
+															<label class="ol-label" for="openlist_https_port">HTTPS 面板端口</label>
+															<input id="openlist_https_port" type="text" value="5245" maxlength="5" inputmode="numeric" oninput="this.value=this.value.replace(/\D/g,'');" />
+														</div>
+														<div class="ol-row">
+															<label class="ol-label" for="openlist_open_https_port">开放 HTTPS 公网端口</label>
+															<input id="openlist_open_https_port" type="checkbox" />
+														</div>
+														<div class="ol-row">
+															<label class="ol-label" for="openlist_force_https">强制跳转至 HTTPS</label>
+															<input id="openlist_force_https" type="checkbox" />
+														</div>
+														<div class="ol-row">
+															<label class="ol-label" for="openlist_cert_file">证书文件<span class="ol-help">填写路由器上的绝对路径。</span><span class="ol-error ol-hidden" id="warn_cert"> 配置错误，请查看插件日志</span></label>
+															<input id="openlist_cert_file" type="text" value="" class="ol-long" placeholder="/tmp/etc/cert.pem" />
+														</div>
+														<div class="ol-row">
+															<label class="ol-label" for="openlist_key_file">私钥文件<span class="ol-help">填写路由器上的绝对路径。</span><span class="ol-error ol-hidden" id="warn_key"> 配置错误，请查看插件日志</span></label>
+															<input id="openlist_key_file" type="text" value="" class="ol-long" placeholder="/tmp/etc/key.pem" />
+														</div>
+													</div>
+												</div>
+											</div>
+											<div class="ol-foot" id="openlist_apply">
+												<span class="ol-help">启动或重启时应用两个选项卡中的设置。</span>
+												<div class="ol-flex">
+													<button id="openlist_apply_btn_3" class="ol-btn" type="button" onclick="OpenList.save(0);">关闭服务</button>
+													<button id="openlist_apply_btn_1" class="ol-btn ol-primary" type="button" onclick="OpenList.save(1);">保存并启动</button>
+													<button id="openlist_apply_btn_2" class="ol-btn ol-primary" type="button" onclick="OpenList.save(2);">保存并重启</button>
+												</div>
+											</div>
+										</div>
+										<div class="ol-card ol-notice" role="note">
+											<strong>安全与使用提示</strong>
+											<ul>
+												<li>仅在局域网使用时，请<b>关闭公网访问</b>。如需公网访问，请设置<b>强密码</b>并启用 HTTPS。</li>
+												<li>本插件仅支持 HND 平台，AX32 机型请谨慎使用。建议挂载 U 盘，配合 usb2jffs 和虚拟内存插件使用。</li>
+												<li>配置方法请查看 <a href="https://www.oplist.org/zh/" target="_blank" rel="noopener noreferrer">OpenList 官方文档 ↗</a> 或 <a href="https://github.com/OpenListTeam/OpenList" target="_blank" rel="noopener noreferrer">项目主页 ↗</a>。</li>
+												<li>遇到插件问题，可访问 <a href="https://www.koolcenter.com/" target="_blank" rel="noopener noreferrer">酷友社（KoolCenter 论坛）</a>，或加入 <a href="https://t.me/merlinclashcat" target="_blank" rel="noopener noreferrer">MC Chat 群</a> 联系 @fiswonder。</li>
+											</ul>
+										</div>
+									</div>
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+			</table>
+		</td>
+		<td width="10" align="center" valign="top"></td>
+	</tr>
+</table>
+<div id="footer"></div>
+<div id="ol_log" class="ol-mask ol-hidden">
+	<div class="ol-dialog" role="dialog" aria-modal="true" aria-labelledby="loading_block_title">
+		<div class="ol-bar">
+			<strong id="loading_block_title">插件日志</strong>
+			<span class="ol-help" id="ol_note" role="status"></span>
+		</div>
+		<textarea id="log_content" rows="24" cols="80" readonly="readonly" spellcheck="false" aria-labelledby="loading_block_title"></textarea>
+		<div class="ol-foot">
+			<label id="ol_pause"><input type="checkbox" id="openlist_stop_log" /> 暂停刷新</label>
+			<button type="button" id="ol_close" class="ol-btn ol-primary" onclick="OpenList.close();">关闭</button>
+		</div>
 	</div>
-	<div id="log_pannel_div" class="popup_bar_bg_ks" style="z-index: 200;" >
-		<table cellpadding="5" cellspacing="0" id="log_pannel_table" class="loadingBarBlock" style="width:960px" align="center">
-			<tr>
-				<td height="100">
-					<div style="text-align: center;font-size: 18px;color: #99FF00;padding: 10px;font-weight: bold;">openlist日志信息</div>
-					<div style="margin-left:15px"><i>🗒️此处展示openlist程序的运行日志...</i></div>
-					<div style="margin-left:15px;margin-right:15px;margin-top:10px;outline: 1px solid #3c3c3c;overflow:hidden">
-						<textarea cols="50" rows="32" wrap="off" readonly="readonly" id="log_content_openlist" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" style="border:1px solid #000;width:99%; font-family:'Lucida Console'; font-size:11px;background:transparent;color:#FFFFFF;outline: none;padding-left:5px;padding-right:22px;line-height:1.3;overflow-x:hidden;white-space:break-spaces;"></textarea>
-					</div>
-					<div id="ok_button_openlist" class="apply_gen" style="background:#000;">
-						<input class="button_gen" type="button" onclick="hide_log_pannel()" value="返回主界面">
-						<input style="margin-left:10px" type="checkbox" id="openlist_stop_log">
-						<lable>&nbsp;暂停日志刷新</lable>
-					</div>
-				</td>
-			</tr>
-		</table>
-	</div>
-	<iframe name="hidden_frame" id="hidden_frame" width="0" height="0" frameborder="0"></iframe>
-	<!--=============================================================================================================-->
-	<table class="content" align="center" cellpadding="0" cellspacing="0">
-		<tr>
-			<td width="17">&nbsp;</td>
-			<td valign="top" width="202">
-				<div id="mainMenu"></div>
-				<div id="subMenu"></div>
-			</td>
-			<td valign="top">
-				<div id="tabMenu" class="submenuBlock"></div>
-				<table width="98%" border="0" align="left" cellpadding="0" cellspacing="0">
-					<tr>
-						<td align="left" valign="top">
-							<table width="760px" border="0" cellpadding="5" cellspacing="0" bordercolor="#6b8fa3" class="FormTitle" id="FormTitle">
-								<tr>
-									<td bgcolor="#4D595D" colspan="3" valign="top">
-										<div>&nbsp;</div>
-										<div class="formfonttitle">OpenList <lable id="openlist_version"></lable></div>
-										<div style="float: right; width: 15px; height: 25px; margin-top: -20px">
-											<img id="return_btn" alt="" onclick="reload_Soft_Center();" align="right" style="cursor: pointer; position: absolute; margin-left: -30px; margin-top: -25px;" title="返回软件中心" src="/images/backprev.png" onmouseover="this.src='/images/backprevclick.png'" onmouseout="this.src='/images/backprev.png'" />
-										</div>
-										<div style="margin: 10px 0 10px 5px;" class="splitLine"></div>
-										<div class="SimpleNote">
-											<a href="https://github.com/OpenListTeam/OpenList" target="_blank"><em><u>OpenList</u></em></a>&nbsp;一个支持多种存储的文件列表程序，使用 Gin 和 Solidjs。
-											<span><a type="button" href="https://github.com/everstu/Koolcenter_openlist/blob/master/Changelog.txt" target="_blank" class="ks_btn" style="margin-left:5px;" >更新日志</a></span>
-											<span><a type="button" class="ks_btn" href="javascript:void(0);" onclick="get_log(1)" style="margin-left:5px;">插件日志</a></span>
-										</div>
-										<div id="openlist_status_pannel">
-											<table width="100%" border="1" align="center" cellpadding="4" cellspacing="0" bordercolor="#6b8fa3" class="FormTable">
-												<thead>
-													<tr>
-														<td colspan="2">OpenList - 状态</td>
-													</tr>
-												</thead>
-												<tr id="openlist_status_tr" style="display: none;">
-													<th><a onmouseover="mOver(this, 1)" onmouseout="mOut(this)" class="hintstyle" href="javascript:void(0);">运行状态</a></th>
-													<td>
-														<span style="margin-left:4px" id="openlist_status"></span>
-													</td>
-												</tr>
-												<tr id="openlist_version_tr" style="display: none;">
-													<th><a onmouseover="mOver(this, 2)" onmouseout="mOut(this)" class="hintstyle" href="javascript:void(0);">版本信息</a></th>
-													<td>
-														<span style="margin-left:4px" id="openlist_binver"></span>
-														<span style="margin-left:4px" id="openlist_webver"></span>
-													</td>
-												</tr>
-												<tr id="openlist_info_tr" style="display: none;">
-													<th><a onmouseover="mOver(this, 3)" onmouseout="mOut(this)" class="hintstyle" href="javascript:void(0);">信息获取</a></th>
-													<td>
-														<a type="button" style="vertical-align:middle;cursor:pointer;" class="ks_btn" href="javascript:void(0);" onclick="save(3)" style="margin-left:5px;">重置密码</a>
-														<a type="button" class="ks_btn" href="javascript:void(0);" onclick="show_log_pannel()" style="margin-left:5px;">openlist运行日志</a>
-													</td>
-												</tr>
-												<tr id="openlist_pannel_tr" style="display: none;">
-													<th><a onmouseover="mOver(this, 4)" onmouseout="mOut(this)" class="hintstyle" href="javascript:void(0);">OpenList面板</a></th>
-													<td>
-														<a type="button" style="vertical-align:middle;cursor:pointer;" id="fileb" class="ks_btn" href="" target="_blank">访问 OpenList 面板</a>
-													</td>
-												</tr>
-											</table>
-										</div>
-										<div id="openlist_setting_pannel" style="margin-top:10px">
-											<table width="100%" border="1" align="center" cellpadding="4" cellspacing="0" bordercolor="#6b8fa3" class="FormTable">
-												<thead>
-													<tr>
-														<td colspan="2">OpenList - 设置</td>
-													</tr>
-												</thead>
-												<tr id="dashboard">
-													<th><a onmouseover="mOver(this, 11)" onmouseout="mOut(this)" class="hintstyle" href="javascript:void(0);">关闭系统检测</a></th>
-													<td>
-														<input type="checkbox" id="openlist_disablecheck" style="vertical-align:middle;">
-													</td>
-												</tr>
-												<!--<tr><th colspan="2"><em>基础设置</em></th></tr>-->
-												<tr id="dashboard">
-													<th><a onmouseover="mOver(this, 5)" onmouseout="mOut(this)" class="hintstyle" href="javascript:void(0);">实时进程守护</a></th>
-													<td>
-														<input type="checkbox" id="openlist_watchdog" style="vertical-align:middle;">
-													</td>
-												</tr>
-												<tr id="dashboard">
-													<th><a onmouseover="mOver(this, 6)" onmouseout="mOut(this)" class="hintstyle" href="javascript:void(0);">开启公网访问</a></th>
-													<td>
-														<input type="checkbox" id="openlist_publicswitch" onchange="show_hide_element();" style="vertical-align:middle;">
-													</td>
-												</tr>
-												<!--<tr>
-													<th><a onmouseover="mOver(this, 13)" onmouseout="mOut(this)" class="hintstyle" href="javascript:void(0);">检查SSL证书</a></th>
-													<td>
-														<input type="checkbox" id="openlist_check_ssl_cert" style="vertical-align:middle;">
-													</td>
-												</tr>
-												<tr><th colspan="2"><em>配置文件</em> -- <em style="color: gold;">【请查看<a href="https://www.oplist.org/zh/" target="_blank"><em>OpenList官方文档</em></a>，不懂勿动！！！】</th></tr>-->
-												<tr id="openlist_port_tr">
-													<th><a onmouseover="mOver(this, 7)" onmouseout="mOut(this)" class="hintstyle" href="javascript:void(0);">面板http端口</a></th>
-													<td>
-														<input type="text" id="openlist_port" style="width: 50px;" maxlength="5" class="input_3_table" autocorrect="off" autocapitalize="off" style="background-color: rgb(89, 110, 116);" value="5244">
-													    <span id="al_open_http_port"><input type="checkbox" id="openlist_open_http_port" style="vertical-align:middle;;margin-left:50px;">开放公网端口</span>
-													</td>
-												</tr>
-												<tr>
-													<th>延迟启动</th>
-													<td>
-														<input onkeyup="this.value=this.value.replace(/[^0-9]{1,3}/,'')" style="width:30px;" type="text" class="input_ss_table" id="openlist_delayed_start" name="openlist_token_expires_in" maxlength="3" autocorrect="off" autocapitalize="off" value="0">
-														<span>秒</span>
-													</td>
-												</tr>
-												<tr>
-													<th>用户登录过期时间</th>
-													<td>
-														<input onkeyup="this.value=this.value.replace(/[^1-9][^0-9]*/,'')" style="width:30px;" type="text" class="input_ss_table" id="openlist_token_expires_in" name="openlist_token_expires_in" maxlength="3" autocorrect="off" autocapitalize="off" value="48">
-														<span>小时</span>
-													</td>
-												</tr>
-												<tr>
-													<th><a onmouseover="mOver(this, 12)" onmouseout="mOut(this)" class="hintstyle" href="javascript:void(0);">最大并发连接数</a></th>
-													<td>
-														<input onkeyup="this.value=this.value.replace(/\D/g,'')" style="width:30px;" type="text" class="input_ss_table" id="openlist_max_connections" name="openlist_max_connections" maxlength="3" autocorrect="off" autocapitalize="off" value="0">
-													</td>
-												</tr>
-												<tr id="al_url">
-													<th><a onmouseover="mOver(this, 8)" onmouseout="mOut(this)" class="hintstyle" href="javascript:void(0);">网站URL (site_url)</a><lable id="warn_url" style="color:red;margin-left:5px"><lable></th>
-													<td>
-													<input type="text" id="openlist_site_url" style="width: 95%;" class="input_3_table" autocorrect="off" autocapitalize="off" style="background-color: rgb(89, 110, 116);" value="">
-													</td>
-												</tr>
-												<tr id="al_cdn">
-													<th><a onmouseover="mOver(this, 9)" onmouseout="mOut(this)" class="hintstyle" href="javascript:void(0);">静态资源CDN地址<lable id="warn_cdn" style="color:red;margin-left:5px"><lable></a></th>
-													<td>
-													<input type="text" id="openlist_cdn" style="width: 95%;" class="input_3_table" autocorrect="off" autocapitalize="off" style="background-color: rgb(89, 110, 116);" value="">
-													</td>
-												</tr>
-												<tr id="al_https">
-													<th><a onmouseover="mOver(this, 10)" onmouseout="mOut(this)" class="hintstyle" href="javascript:void(0);">启用https</a></th>
-													<td>
-														<input type="checkbox" id="openlist_https" onchange="show_hide_element();" style="vertical-align:middle;" />
-														<span id="warn_cert" style="color:red;margin-left:5px;vertical-align:middle;font-size:11px;"><span>
-													</td>
-												</tr>
-												<tr id="al_https_port">
-													<th><a onmouseover="mOver(this, 7)" onmouseout="mOut(this)" class="hintstyle" href="javascript:void(0);">面板https端口</a></th>
-													<td>
-														<input type="text" id="openlist_https_port" style="width: 50px;" maxlength="5" class="input_3_table" autocorrect="off" autocapitalize="off" style="background-color: rgb(89, 110, 116);" value="5245">
-													    <span id="al_open_https_port"><input type="checkbox" id="openlist_open_https_port" style="vertical-align:middle;;margin-left:50px;">开放公网端口</span>
-													</td>
-												</tr>
-												<!-- <tr id="al_disable_http">
-													<th><a onmouseover="mOver(this, 10)" onmouseout="mOut(this)" class="hintstyle" href="javascript:void(0);">禁用http服务</a></th>
-													<td>
-														<input type="checkbox" id="openlist_disable_http" onchange="show_hide_element();" style="vertical-align:middle;" />
-													</td>
-												</tr> -->
-												<tr id="al_force_https">
-													<th><a onmouseover="mOver(this, 10)" onmouseout="mOut(this)" class="hintstyle" href="javascript:void(0);">强制跳转https</a></th>
-													<td>
-														<input type="checkbox" id="openlist_force_https" style="vertical-align:middle;" />
-													</td>
-												</tr>
-												<tr id="al_cert">
-													<th>证书公钥Cert文件 (绝对路径)</th>
-													<td>
-													<input type="text" id="openlist_cert_file" style="width: 95%;" class="input_3_table" autocorrect="off" autocapitalize="off" style="background-color: rgb(89, 110, 116);" value="" placeholder="/tmp/etc/cert.pem">
-													</td>
-												</tr>
-												<tr id="al_key">
-													<th>证书私钥Key文件 (绝对路径)</th>
-													<td>
-													<input type="text" id="openlist_key_file" style="width: 95%;" class="input_3_table" autocorrect="off" autocapitalize="off" style="background-color: rgb(89, 110, 116);" value="" placeholder="/tmp/etc/key.pem">
-													</td>
-												</tr>
-											</table>
-										</div>
-										<div id="openlist_apply" class="apply_gen">
-											<input class="button_gen" style="display: none;" id="openlist_apply_btn_1" onClick="save(1)" type="button" value="开启" />
-											<input class="button_gen" style="display: none;" id="openlist_apply_btn_2" onClick="save(2)" type="button" value="重启" />
-											<input class="button_gen" style="display: none;" id="openlist_apply_btn_3" onClick="save(0)" type="button" value="关闭" />
-										</div>
-										<div style="margin: 10px 0 10px 5px;" class="splitLine"></div>
-										<div style="margin:10px 0 0 5px">
-											<li>由于openlist需要路由器较好性能，本插件仅支持hnd平台，AX32机型请慎重使用！</li>
-											<li>建议挂载U盘并配合usb2jffs和虚拟内存插件一起食用，口感更佳，否则可能会出现莫名的问题。</li>
-											<li>如有不懂，特别是openlist配置文件的填写，请查看OpenList官方文档<a href="https://www.oplist.org" target="_blank"><em>点这里看文档</em></a></li>
-											<li>插件使用有任何问题请加入<a href="https://t.me/xbchat" target="_blank"><em><u>koolcenter TG群</u></em></a>或<a href="https://t.me/meilinchajian" target="_blank"><em><u>Mc Chat TG群</u></em></a>联系 @fiswonder<br></li>
-										</div>
-									</td>
-								</tr>
-							</table>
-						</td>
-					</tr>
-				</table>
-			</td>
-			<td width="10" align="center" valign="top"></td>
-		</tr>
-	</table>
-	<div id="footer"></div>
+</div>
 </body>
 </html>

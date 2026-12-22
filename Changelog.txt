@@ -1,5 +1,8 @@
 KoolCenter OpenList Changelog for HND platform
 ===========================================
+4.2.12
+   - update AI加持下UI大改版，如有BUG请前往MC群或KC固件群反馈。
+
 4.2.11
    - update tag 添加USB，避免出现在没有USB的机型的软件中心中
 
