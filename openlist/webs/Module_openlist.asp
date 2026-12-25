@@ -1479,7 +1479,7 @@ function init() {
 }
 
 var OpenList = (function() {
-	var config, busy = false, logMode, logTimer, generation = 0, returnFocus, submitAction, toastTimer;
+	var config, busy = false, logMode, logTimer, statusTimer, generation = 0, returnFocus, submitAction, toastTimer, logErrCount = 0;
 	var confirmOpen = false, pendingAction = null, confirmFocus = null;
 	function visible(id, show) {
 		E(id).classList[show ? "remove" : "add"]("ol-hidden");
@@ -1564,7 +1564,7 @@ var OpenList = (function() {
 				if (check) el.checked = data[el.id] == "1";
 				else el.value = data[el.id];
 			}
-			values[el.id] = check ? (el.checked ? "1" : "0") : el.value;
+			values[el.id] = check ? (el.checked ? "1" : "0") : el.value.replace(/^\s+|\s+$/g, "");
 		}
 		return values;
 	}
@@ -1574,7 +1574,25 @@ var OpenList = (function() {
 		var host = window.location.hostname;
 		var remote = host.replace(/\.(kooldns\.cn|(?:(?:gd|x)\.)?ddnsto\.com|tocmcc\.cn)$/i, "-olist.$1");
 		if (remote !== host) return window.location.protocol + "//" + remote;
-		return "http://" + host + ":" + (data.openlist_port || "5244");
+		var safeHost = host.indexOf(":") >= 0 && host.charAt(0) !== "[" ? "[" + host + "]" : host;
+		if (data.openlist_publicswitch == "1" && data.openlist_https == "1" && data.openlist_force_https == "1" && data.openlist_cert_error != "1" && data.openlist_key_error != "1")
+			return "https://" + safeHost + ":" + (data.openlist_https_port || "5245");
+		return "http://" + safeHost + ":" + (data.openlist_port || "5244");
+	}
+	function bindErrorClear(inputId, warnId) {
+		var el = E(inputId);
+		if (!el) return;
+		var handler = function() {
+			el.removeAttribute("aria-invalid");
+			visible(warnId, false);
+			el.removeEventListener("input", handler);
+		};
+		el.addEventListener("input", handler);
+	}
+	function isValidPort(val) {
+		if (!/^\d+$/.test(val)) return false;
+		var num = parseInt(val, 10);
+		return num >= 1 && num <= 65535;
 	}
 	function load() {
 		$.ajax({url:"/_api/openlist_", type:"GET", dataType:"json", cache:false, timeout:10000,
@@ -1588,7 +1606,7 @@ var OpenList = (function() {
 				E("openlist_version").textContent = "插件 " + (data.openlist_version || "—");
 				E("openlist_binver").textContent = "核心 " + (data.openlist_binver || "—");
 				E("openlist_webver").textContent = "面板 " + (data.openlist_webver || "—");
-				E("ol_scope").textContent = (data.openlist_publicswitch == "1" ? "公网访问已启用" : "仅局域网") + " · HTTP " + (data.openlist_port || "5244");
+				E("ol_scope").textContent = (data.openlist_publicswitch == "1" ? "公网访问已启用" : "仅局域网") + " · HTTP " + (data.openlist_port || "5244") + (data.openlist_publicswitch == "1" && data.openlist_https == "1" ? " · HTTPS " + (data.openlist_https_port || "5245") : "");
 				if (enabled) E("fileb").href = address(data);
 				visible("fileb", enabled);
 				visible("openlist_info_tr", enabled);
@@ -1600,6 +1618,7 @@ var OpenList = (function() {
 					if (data["openlist_" + key + "_error"] == "1") {
 						E("openlist_" + errors[key]).setAttribute("aria-invalid","true");
 						visible("warn_" + key, true);
+						bindErrorClear("openlist_" + errors[key], "warn_" + key);
 						tab(true);
 					}
 				}
@@ -1626,8 +1645,19 @@ var OpenList = (function() {
 	function syncHeroMotion() {
 		var hero = E("openlist_status_pannel");
 		if (hero) hero.classList.toggle("ol-motion-paused", !!document.hidden);
+		if (!document.hidden && config && !busy) {
+			checkStatus();
+		}
+	}
+	function scheduleStatus(delay) {
+		if (statusTimer) clearTimeout(statusTimer);
+		statusTimer = setTimeout(checkStatus, delay);
 	}
 	function checkStatus() {
+		if (busy || document.hidden) {
+			scheduleStatus(5000);
+			return;
+		}
 		function update(message, error) {
 			var status = E("openlist_status");
 			var running = /运行正常/.test(message);
@@ -1635,7 +1665,7 @@ var OpenList = (function() {
 			status.textContent = message.replace(/^\s+|\s+$/g, "").replace(/\s+/g, " ").replace(/\s*,\s*/g, "，");
 			status.className = "ol-status" + (running ? " running" : error || /未运行/.test(message) ? " failed" : "");
 			if (hero) hero.classList.toggle("is-running", running);
-			setTimeout(checkStatus, error ? 5000 : 10000);
+			scheduleStatus(error ? 5000 : 10000);
 		}
 		request("status", "", function(result) { update(String(result), false); },
 			function() { update("获取运行状态失败", true); });
@@ -1670,16 +1700,31 @@ var OpenList = (function() {
 	}
 	function submit(flag) {
 		var values = fields();
-		values.openlist_enable = flag === 0 ? "0" : flag;
+		if (flag === 1 || flag === 2) {
+			if (!isValidPort(values.openlist_port)) {
+				tab(false);
+				E("openlist_port").focus();
+				showToast("HTTP 端口须为 1~65535 之间的数字");
+				return;
+			}
+			if (values.openlist_publicswitch === "1" && values.openlist_https === "1" && !isValidPort(values.openlist_https_port)) {
+				tab(true);
+				E("openlist_https_port").focus();
+				showToast("HTTPS 端口须为 1~65535 之间的数字");
+				return;
+			}
+		}
+		values.openlist_enable = String(flag);
 		submitAction = flag;
 		busy = true;
+		logErrCount = 0;
 		openLog("submit");
 		function failed() {
 			E("log_content").value = "未收到有效的提交回执，请关闭窗口后核对运行状态和插件日志。";
-			finish();
+			finish(true);
 		}
 		request("web_submit", values, function(result, id) {
-			if (result == id) readLog(generation, 0);
+			if (result == id) readLog(generation);
 			else failed();
 		}, failed);
 	}
@@ -1691,12 +1736,17 @@ var OpenList = (function() {
 		}
 		submit(flag);
 	}
-	function finish() {
+	function finish(isError) {
 		busy = false;
 		var button = E("ol_close");
 		button.disabled = false;
 		button.textContent = "关闭";
 		if (E("ol_log_x")) E("ol_log_x").disabled = false;
+		if (isError) {
+			setLogBadge("失败", "warn");
+			E("ol_note").textContent = "执行未完成，请核对上方提示信息或稍后查看插件日志。";
+			return;
+		}
 		setLogBadge("已完成", "ok");
 		if (submitAction === 1 || submitAction === 2 || submitAction === 0) {
 			E("ol_note").textContent = "执行完成，页面将在倒计时结束后刷新。";
@@ -1723,6 +1773,7 @@ var OpenList = (function() {
 		$.ajax({url:run ? "/_temp/openlist_run_log.txt" : "/_temp/openlist_log.txt",
 			type:"GET", cache:false, dataType:"text", timeout:8000,
 			success:function(text) {
+				logErrCount = 0;
 				if (token !== generation || (run && E("openlist_stop_log").checked)) {
 					if (token === generation) again(1500);
 					return;
@@ -1732,17 +1783,22 @@ var OpenList = (function() {
 				area.scrollTop = area.scrollHeight;
 				if (run) return again(1500);
 				if (!busy) return;
-				if (text.indexOf("XU6J03M16") >= 0) return finish();
+				if (text.indexOf("XU6J03M16") >= 0) return finish(false);
 				return again(500);
 			},
 			error:function() {
 				if (token !== generation) return;
 				if (busy) {
-					E("ol_note").textContent = "日志读取暂时失败，正在重试…";
+					logErrCount++;
+					if (logErrCount >= 15) {
+						E("log_content").value = "连续多次读取日志失败，请关闭窗口后核对运行状态和插件日志。";
+						finish(true);
+						return;
+					}
+					E("ol_note").textContent = "日志读取暂时失败，正在重试（" + logErrCount + "/15）…";
 					return again(1000);
 				}
 				E("log_content").value = "暂无日志或读取失败。";
-				if (busy) finish();
 				if (run) again(5000);
 			}
 		});
@@ -1783,20 +1839,25 @@ var OpenList = (function() {
 		try {
 			var ta = E("log_content");
 			if (!ta) return;
+			if (!ta.value) {
+				showToast("暂无日志可复制");
+				return;
+			}
+			var fallbackCopy = function() {
+				ta.focus();
+				ta.select();
+				var ok = false;
+				try {
+					ok = document.execCommand("copy");
+				} catch (err) {}
+				showToast(ok ? "已复制到剪贴板" : "复制失败，请手动复制");
+			};
 			if (window.isSecureContext && navigator.clipboard && navigator.clipboard.writeText) {
 				navigator.clipboard.writeText(ta.value).then(function() {
 					showToast("已复制到剪贴板");
-				}, function() {
-					ta.focus();
-					ta.select();
-					document.execCommand("copy");
-					showToast("已复制到剪贴板");
-				});
+				}, fallbackCopy);
 			} else {
-				ta.focus();
-				ta.select();
-				document.execCommand("copy");
-				showToast("已复制到剪贴板");
+				fallbackCopy();
 			}
 		} catch (e) {}
 	}
